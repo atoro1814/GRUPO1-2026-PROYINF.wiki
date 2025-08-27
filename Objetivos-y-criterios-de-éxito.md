@@ -6,5 +6,7 @@
 
 #Criterios de Éxito
 -Reducción en los tiempos de aprobación 
+
+
 -Puntajes de satisfacción del cliente
 
