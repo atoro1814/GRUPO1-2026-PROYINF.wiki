@@ -1,12 +1,11 @@
-#Objetivos
--Digitalizar los procesos críticos de un Préstamo de Consumo optimizando los principales KPIs y SLAs.
+## Objetivos
 
+* Digitalizar los procesos críticos de un Préstamo.
+* Alcanzar alta satisfacción de clientes.
+* Incrementar la participación de mercado
 
--facilitar una auto atención de los Clientes a través de de los canales digitales.
-
-#Criterios de Éxito
--Reducción en los tiempos de aprobación 
-
-
--Puntajes de satisfacción del cliente
+## Criterios de Éxito
+* Disponibilidad del canal digital.
+* Reducción en los tiempos de aprobación 
+* Puntajes de satisfacción del cliente
 
