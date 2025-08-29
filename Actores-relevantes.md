@@ -1,4 +1,4 @@
-## Actores Relevantes
+
 * Cliente Persona: Envía solicitudes de simulación, antecedentes personales, documentos, pagos de cuotas.
 * Sistema de Préstamos de Consumo Digitales : Entrega resultados de simulación, aprobaciones/rechazos, documentos firmados, confirmaciones de pagos, avisos de desembolso
 * Institución Financiera : Provee las reglas de admisibilidad y las reglas de evaluación de riesgo
