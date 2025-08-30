@@ -8,4 +8,4 @@ Los elementos trabajados son los siguientes
 
 [Modelo de Dominio](https://github.com/atoro1814/GRUPO10-2025-PROYINF/wiki/Modelo-de-Dominio)
 
-[Objetivos y Criterios de Éxito](https://github.com/atoro1814/GRUPO10-2025-PROYINF/wiki/Objetivos-y-Criterios-de-Exito)
+[Objetivos y Criterios de Éxito](https://github.com/atoro1814/GRUPO10-2025-PROYINF/wiki/Objetivos-y-Criterios-de-exito)
