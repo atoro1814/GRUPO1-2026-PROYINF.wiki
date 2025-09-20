@@ -1,2 +1,3 @@
 
-<img width="973" height="565" alt="Diagrama Final" src="https://github.com/user-attachments/assets/6157bceb-4906-41a7-ae36-89b48d8d5108" />
+
+<img width="2012" height="1130" alt="DibujoV2" src="https://github.com/user-attachments/assets/44c33c13-b851-46f8-b31d-55bb02e24d34" />
