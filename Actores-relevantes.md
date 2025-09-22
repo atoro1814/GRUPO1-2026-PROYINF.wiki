@@ -6,3 +6,4 @@
 * Canales de Pago: Plataforma para la realización del pago de cuotas por parte del cliente.
 * Canales de notificación: Medios por donde el cliente recibe avisos para campañas, cobranza y notificaciones
 * Banco Externos: Envía instrucciones de transferencia con monto aprobado y datos bancarios
+* Servicios de Validación de Identidad : Para autenticación del cliente antes de firmar documentos. (pendiente a revisión)
