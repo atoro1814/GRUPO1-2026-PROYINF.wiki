@@ -4,4 +4,5 @@ HU-2 Completar Solicitud de Préstamo
 
 HU-3 Firma Digital de Contrato y Pagaré
 
-<img width="1352" height="822" alt="HU-03_ Firma Digital de Contrato y Pagaré  drawio" src="https://github.com/user-attachments/assets/db4083b5-b160-451f-b1bc-e5a5d85cb4b4" />
+
+<img width="1351" height="731" alt="HU-03_ Firma Digital de Contrato y Pagaré  drawio" src="https://github.com/user-attachments/assets/d5b83e42-2f46-4a5e-ac0f-06bc48822ce5" />
