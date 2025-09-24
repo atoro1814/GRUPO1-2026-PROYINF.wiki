@@ -1,3 +1,7 @@
+HU-1 Simulación de Préstamo
+
+<img width="901" height="663" alt="Diagrama de Secuencia (HU #1)" src="https://github.com/user-attachments/assets/deb96111-3d28-4ee6-87aa-df65213103e6" />
+
 HU-2 Completar Solicitud de Préstamo
 
 <img width="751" height="1071" alt="HU-02_ CompletarSolicituddePréstamo drawio" src="https://github.com/user-attachments/assets/28b70529-79a1-4912-b42a-69e1122a4fa5" />
