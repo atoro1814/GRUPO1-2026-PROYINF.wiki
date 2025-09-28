@@ -10,6 +10,7 @@ En primera etapa, se trabajó:
 
 [Objetivos y Criterios de Éxito](https://github.com/atoro1814/GRUPO10-2025-PROYINF/wiki/Objetivos-y-criterios-de-%C3%A9xito)
 
+
 En segunda etapa, se trabajó:
 
 [Diagramas de Secuencia](https://github.com/atoro1814/GRUPO10-2025-PROYINF/wiki/Diagramas-de-Secuencia)
