@@ -173,48 +173,9 @@ Respuesta Exitosa (Código 200 OK): Devuelve un arreglo (Array) de objetos con e
 
 
 
-## 5. Procesamiento de Firma Digital
-
-Este servicio finaliza el proceso de contratación. Recibe la confirmación de identidad (ya sea por biometría o clave única) y el identificador del solicitante para formalizar el crédito y generar el calendario de pagos.
-
-* **Endpoint:** `/sign`
-* **Verbo HTTP:** `POST`
-* **Descripción:** Actualiza el estado del solicitante a "firmado", genera automáticamente las cuotas en la base de datos y simula el envío del contrato por correo electrónico.
-
-### Entrada (Request Body)
-
-El cliente envía el ID del solicitante que está realizando la firma.
-
-**Ejemplo de Request:**
-```json
-{
-  "applicantId": 45
-}
-```
 
 
-
-### Salida (Response Body)
-
-Respuesta Exitosa (Código 200 OK): Indica que el contrato fue firmado y las cuotas fueron generadas correctamente.
-
-**Ejemplo de Response:**
-```json
-{
-  "success": true,
-  "message": "Documentos firmados exitosamente."
-}
-```
-
-Respuesta de Error (Código 400 Bad Request): Si no se envía el ID del solicitante.
-```json
-{
-  "success": false,
-  "message": "ID de solicitante requerido."
-}
-```
-
-## 6. Ejecución de Pago de Cuota
+## 5. Ejecución de Pago de Cuota
 
 Este servicio procesa el pago de una cuota específica seleccionada por el usuario. Simula la comunicación con una pasarela de pago bancaria
 
