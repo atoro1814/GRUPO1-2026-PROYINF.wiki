@@ -89,7 +89,7 @@ Respuesta de Error (Código 400 Bad Request): Si faltan datos obligatorios o el 
   "error": "Datos incompletos o inválidos. Por favor, revisa el formulario."
 }
 ```
-## 4. Procesamiento de Firma Digital
+## 3. Procesamiento de Firma Digital
 
 Este servicio finaliza el proceso de contratación. Recibe la confirmación de identidad (ya sea por biometría o clave única) y el identificador del solicitante para formalizar el crédito y generar el calendario de pagos.
 
@@ -129,7 +129,7 @@ Respuesta de Error (Código 400 Bad Request): Si no se envía el ID del solicita
   "message": "ID de solicitante requerido."
 }
 ```
-## 3. Consulta de Cuotas (Portal de Pagos)
+## 4. Consulta de Cuotas (Portal de Pagos)
 
 Este servicio recupera el listado completo de las cuotas asociadas a un cliente específico, mostrando su estado actual (pendiente o pagado) y fechas de vencimiento.
 
@@ -173,7 +173,7 @@ Respuesta Exitosa (Código 200 OK): Devuelve un arreglo (Array) de objetos con e
 
 
 
-## 4. Procesamiento de Firma Digital
+## 5. Procesamiento de Firma Digital
 
 Este servicio finaliza el proceso de contratación. Recibe la confirmación de identidad (ya sea por biometría o clave única) y el identificador del solicitante para formalizar el crédito y generar el calendario de pagos.
 
@@ -214,7 +214,7 @@ Respuesta de Error (Código 400 Bad Request): Si no se envía el ID del solicita
 }
 ```
 
-## 5. Ejecución de Pago de Cuota
+## 6. Ejecución de Pago de Cuota
 
 Este servicio procesa el pago de una cuota específica seleccionada por el usuario. Simula la comunicación con una pasarela de pago bancaria
 
