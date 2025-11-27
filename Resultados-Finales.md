@@ -1,9 +1,9 @@
-## ASPECTOS TRABAJADOS
+# ASPECTOS TRABAJADOS
 
-## MATRIZ DE TRAZABILIDAD
+# MATRIZ DE TRAZABILIDAD
 
-## APRECIACIONES FINALES
+# APRECIACIONES FINALES
 
-# ¿Fue un éxito el proyecto?
+### ¿Fue un éxito el proyecto?
 
-# Factores deterministas del Resultado
+### Factores deterministas del Resultado
