@@ -15,6 +15,10 @@ En segunda etapa, se trabajó:
 
 [Diagramas de Secuencia](https://github.com/atoro1814/GRUPO10-2025-PROYINF/wiki/Diagramas-de-Secuencia)
 
-En la cuarta etapa se agrego:
+En la cuarta etapa se agregó:
 
 [Servicios](https://github.com/atoro1814/GRUPO10-2025-PROYINF/wiki/Servicios)
+
+En la quinta etapa se agregó:
+
+[Resultados Finales](https://github.com/atoro1814/GRUPO10-2025-PROYINF/wiki/Resultados-Finales)
