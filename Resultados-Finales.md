@@ -6,4 +6,4 @@
 
 ### ¿Fue un éxito el proyecto?
 
-### Factores deterministas del Resultado
+### Factores determinantes del resultado
