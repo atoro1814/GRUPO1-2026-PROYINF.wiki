@@ -11,6 +11,8 @@ Los aspectos logrados:
 
 # MATRIZ DE TRAZABILIDAD
 
+<img width="720" height="561" alt="Matriz_Trazabilidad drawio" src="https://github.com/user-attachments/assets/415913f0-7bd5-41af-a00f-a64055d94e14" />
+
 # APRECIACIONES FINALES
 
 ### ¿Fue un éxito el proyecto?
