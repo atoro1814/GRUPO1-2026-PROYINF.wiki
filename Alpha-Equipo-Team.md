@@ -9,3 +9,4 @@
 * **Adjourned (Disuelto):** El proyecto ha terminado o la misión principal se ha cumplido. Las responsabilidades se han cerrado o entregado correctamente y el equipo se separa o se reasigna a nuevos objetivos.
 
  En nuestro caso aun no cumplimos con el estado inicial seeded, aunque conocemos varias restricciones del proyecto, tenemos claridad sobre la composición actual del equipo, el nivel de compromiso de los integrantes, todavía no hemos definido explícitamente la misión del equipo, no hemos descrito sus responsabilidades frente a otros actores, no hemos identificado de forma sistemática las competencias necesarias ni hemos acordado modelo de liderazgo.
+
