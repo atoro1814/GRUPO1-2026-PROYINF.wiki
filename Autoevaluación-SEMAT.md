@@ -9,3 +9,14 @@
 * **Adjourned (Disuelto):** El proyecto ha terminado o la misión principal se ha cumplido. Las responsabilidades se han cerrado o entregado correctamente y el equipo se separa o se reasigna a nuevos objetivos.
 
  En nuestro caso aun no cumplimos con el estado inicial seeded, aunque conocemos varias restricciones del proyecto, tenemos claridad sobre la composición actual del equipo, el nivel de compromiso de los integrantes, todavía no hemos definido explícitamente la misión del equipo, no hemos descrito sus responsabilidades frente a otros actores, no hemos identificado de forma sistemática las competencias necesarias ni hemos acordado modelo de liderazgo.
+
+# Alpha Sistema de Software (Software System)
+
+## Estados del Alpha
+
+* **Architecture Selected (Arquitectura Seleccionada):** Se han tomado las decisiones técnicas más importantes. El equipo sabe qué lenguajes, frameworks y bases de datos utilizará, y ha definido cómo se estructurará el sistema.
+* **Demonstrable (Demostrable):** Existe una versión ejecutable del sistema (un "esqueleto" o prototipo inicial). Aunque no tiene todas las funcionalidades, demuestra que la arquitectura elegida funciona y que las partes del sistema pueden comunicarse entre sí.
+* **Usable (Usable):** El sistema ya tiene suficientes características implementadas para que los usuarios puedan interactuar con él y obtener algún valor real. Es lo suficientemente estable como para probarse en un entorno cercano a la realidad.
+* **Ready (Listo):** El sistema ha sido probado a fondo, tiene el rendimiento esperado y está completamente preparado para ser lanzado o entregado a los usuarios finales.
+* **Operational (Operacional):** El sistema está en un entorno de producción, siendo utilizado activamente por los usuarios y recibiendo soporte.
+* **Retired (Retirado):** El sistema ya no se utiliza, ha sido reemplazado o se ha dado de baja, y no recibe más soporte.
