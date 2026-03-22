@@ -20,3 +20,5 @@
 * **Ready (Listo):** El sistema ha sido probado a fondo, tiene el rendimiento esperado y está completamente preparado para ser lanzado o entregado a los usuarios finales.
 * **Operational (Operacional):** El sistema está en un entorno de producción, siendo utilizado activamente por los usuarios y recibiendo soporte.
 * **Retired (Retirado):** El sistema ya no se utiliza, ha sido reemplazado o se ha dado de baja, y no recibe más soporte.
+
+Aunque la arquitectura del sistema aún no ha sido formalizada ni documentada y actualmente el código se concentra en un único archivo (arquitectura monolítica muy simple). Además, contamos con una versión ejecutable que permite al equipo revisar y utilizar las historias de usuario implementadas. Por ello, consideramos que en estricto rigor el alpha Sistema de Software no ha superado el estado Architecture Selected por ende la arquitectura monolítica requiere ser refinada y mejor estructurada en iteraciones futuras.
