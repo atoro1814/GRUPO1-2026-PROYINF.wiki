@@ -29,4 +29,4 @@ Hito 1:
 
 [Autoevaluación SEMAT](https://github.com/atoro1814/GRUPO1-2026-PROYINF/wiki/Autoevaluaci%C3%B3n-SEMAT)
 
-[Tabla 
+[Tabla De Requisitos](https://github.com/atoro1814/GRUPO1-2026-PROYINF/wiki/Tabla-de-requisitos)
