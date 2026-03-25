@@ -6,7 +6,7 @@
 - **Formed (Formado):** Los integrantes conocen sus roles, responsabilidades y mecanismos básicos de trabajo.
 - **Collaborating (Colaborando):** El equipo trabaja como una unidad integrada, con comunicación abierta y apoyo mutuo.
 - **Performing (Rindiendo):** El equipo alcanza un alto nivel de efectividad, mejora continuamente y responde bien a cambios y obstáculos.
-- **Adjourned (Disuelto):** La misión del equipo ha concluido y sus responsabilidades han sido cerradas o transferidas. [web:3][web:19]
+- **Adjourned (Disuelto):** La misión del equipo ha concluido y sus responsabilidades han sido cerradas o transferidas.
 
 ### Estado actual propuesto
 **Aún no alcanza el estado Seeded (Sembrado).**
