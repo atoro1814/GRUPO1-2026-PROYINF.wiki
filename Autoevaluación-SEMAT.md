@@ -1,8 +1,3 @@
-# Autoevaluación SEMAT
-
-En esta sección se presenta la autoevaluación del estado actual del proyecto utilizando el enfoque SEMAT. Para cada alpha se indican los estados posibles, se determina el estado actual alcanzado por el equipo, se justifica la evaluación realizada y se proponen medidas concretas para avanzar al siguiente estado.
-
----
 
 ## Alpha Equipo
 
