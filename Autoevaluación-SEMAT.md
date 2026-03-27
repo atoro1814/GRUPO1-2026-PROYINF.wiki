@@ -81,25 +81,26 @@ Si bien la existencia de una versión ejecutable podría sugerir cercanía con e
 - **Fulfilled (Satisfechos):** Todos los requisitos acordados han sido implementados y aceptados.
 
 ### Estado actual propuesto
-**No ha superado el estado Bounded (Delimitados).**
+**En transición al estado Coherent (Coherentes) / Cercano a Acceptable (Aceptables).**
 
 ### Justificación
-Gracias a la etapa previa de Análisis y Diseño y al desarrollo del prototipo, el equipo tiene una buena idea de lo que el sistema debe hacer y la frontera del mismo está clara (estado *Bounded*). De hecho, ya existen algunas historias de usuario implementadas en el código monolítico. 
-Sin embargo, al no haber una arquitectura formal ni responsabilidades de equipo claras, es muy probable que los requisitos actuales no estén completamente priorizados, que existan conflictos no resueltos entre ellos, o que falten criterios de aceptación definidos para la siguiente fase de desarrollo formal. Por lo tanto, el conjunto de requisitos aún no es completamente consistente.
+El equipo ha efectuado una decente captura de requisitos, contando con Historias de Usuario documentadas que incluyen Criterios de Aceptación claros (formato *Given-When-Then*) y justificaciones de negocio explícitas. Además, puede establecerse comunicación con el cliente para definir el rumbo del producto.
+
+Sin embargo, para consolidar el estado **Coherent** y avanzar firmemente hacia **Acceptable**, es necesario asegurar que las decisiones tomadas en las reuniones recientes con el cliente no generen conflictos con el alcance original, y fundamentalmente, se debe comprender cómo estos requisitos impactarán en la arquitectura del sistema, la cual aún se encuentra en proceso de selección y formalización.
 
 ### Checklist de apoyo: estado Coherent (Coherentes)
-- [x] Los requisitos capturan un entendimiento compartido por el equipo y los stakeholders (evidenciado por el prototipo).
+- [x] Los requisitos capturan un entendimiento compartido por el equipo y los stakeholders.
 - [x] El origen de los requisitos está claro.
-- [ ] Se comprende la justificación (el "por qué") detrás de cada requisito.
-- [ ] Los conflictos entre diferentes requisitos han sido identificados y resueltos.
-- [ ] Las características esenciales del sistema son claras y consistentes.
-- [ ] El impacto de los requisitos en la arquitectura (que aún debe seleccionarse) es comprendido.
+- [x] Se comprende la justificación (el "por qué") detrás de cada requisito.
+- [x] Las características esenciales del sistema son claras y consistentes.
+- [ ] Los conflictos entre diferentes requisitos (especialmente tras nuevas reuniones con el cliente) han sido identificados y resueltos.
+- [ ] El impacto de los requisitos en la arquitectura (que aún debe formalizarse) es comprendido.
 
 ### Medidas concretas para alcanzar el siguiente estado
-- Refinar las historias de usuario actuales, asegurando que tengan Criterios de Aceptación claros.
-- Identificar y resolver cualquier requisito que sea contradictorio o ambiguo.
-- Documentar el "por qué" de las historias de usuario clave en los *Issues* de GitHub.
-- Priorizar el backlog inicial (Backlog de Producto) para tener claridad sobre qué construir primero.
+- Auditar el Backlog para reafirmar la coherencia de las Historias de Usuario con el formato original, manteniendo al tanto al nuevo colaborador del equipo.
+- Actualizar el Backlog reflejando los acuerdos, prioridades y cambios en el proceso de confección discutidos en la última reunión con el cliente.
+- Evaluar el impacto que tendrán las historias de usuario prioritarias sobre la arquitectura del sistema que se va a documentar (conectar Alpha *Requisitos* con Alpha *Sistema de Software*).
+- Confirmar formalmente el alcance de la primera iteración/entrega (técnica) para asegurar que los requisitos son acordados y **Aceptables**.
 
 ---
 
@@ -117,7 +118,7 @@ Sin embargo, al no haber una arquitectura formal ni responsabilidades de equipo 
 **Aún no alcanza el estado Foundation Established (Fundamentos Establecidos).**
 
 ### Justificación
-Como se concluyó en el Alpha *Equipo*, aún falta definir un modelo de liderazgo, asignar responsabilidades y establecer una misión clara. Esto impacta directamente en la Forma de Trabajo. Si bien ya existe un principio básico (están usando un repositorio en GitHub para colaborar), las prácticas concretas de desarrollo (cómo se hacen los *commits*, cómo se revisa el código, cómo se organizan las tareas) no están estandarizadas. El equipo no tiene todavía un marco metodológico base completamente configurado y acordado.
+Como se concluyó en el Alpha *Equipo*, aún falta definir un modelo de liderazgo, asignar responsabilidades y establecer una misión clara. Esto impacta directamente en la Forma de Trabajo. Si bien ya existe un principio básico, las prácticas concretas de desarrollo (cómo se hacen los *commits*, cómo se revisa el código, cómo se organizan las tareas) no están estandarizadas. El equipo no tiene todavía un marco metodológico base completamente configurado y acordado.
 
 ### Checklist de apoyo: estado Foundation Established
 - [x] Se han seleccionado prácticas clave (ej. uso de repositorios en GitHub, codificación colaborativa).
