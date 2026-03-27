@@ -134,5 +134,23 @@ Como se concluyó en el Alpha *Equipo*, aún falta definir un modelo de liderazg
 
 ---
 
+## Alpha Interesados (Stakeholders)
+
+### Estados posibles del alpha
+- **
+- **
+- **
+- **
+- **
+
+### Estado actual propuesto
+
+### Justificación
+
+
+
+### Checklist: 
+
+### Medidas concretas para alcanzar el siguiente estado
 
 
