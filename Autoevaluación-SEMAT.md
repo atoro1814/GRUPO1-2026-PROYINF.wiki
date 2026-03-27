@@ -147,7 +147,8 @@ Como se concluyó en el Alpha *Equipo*, aún falta definir un modelo de liderazg
 
 
 ### Estado actual propuesto
-** Representado (Represented)**
+**Representado (Represented)**
+
 ### Justificación
 El equipo ha identificado claramente las partes interesadas: el equipo docente y el ayudante asignado. Se han establecido los mecanismos iniciales de involucramiento, entregando acceso al repositorio de GitHub y de gestión para que los profesores y el ayudante puedan realizar el seguimiento correspondiente a cada avance. Se conoce al representante directo de las partes interesadas (ayudante). Estamos en este estado porque ya existe una visibilidad total del trabajo para el equipo docente.
 
@@ -156,13 +157,12 @@ El equipo ha identificado claramente las partes interesadas: el equipo docente y
 - [x] Partes interesadas identificadas: Conocemos a los profesores y al ayudante asignado
 - [x] Mecanismos de involucramiento: El acceso al repositorio ya fue otorgado.
 - [x] Representantes designados: El ayudante ya actúa como el representante directo de los interesados para nuestro grupo.
-- [ ] 
-- [ ]
-- [ ]
+- [ ] Comunicación bidireccional: El equipo consulta activamente al ayudante ante dudas técnicas o de alcance.
+- [ ] Feedback activo: Los representantes de las partes interesadas (ayudante/profesores) proporcionan retroalimentación sobre el trabajo del equipo de forma regular.
+
 
 ### Medidas concretas para alcanzar el siguiente estado
 - Validación de Feedback: Recibir y procesar formalmente el feedback de esta primera entrega (Hito 1) para ajustar la dirección del proyecto.
 - Uso de canales oficiales: Mantener una comunicación fluida a través del servidor de Discord del paralelo para resolver dudas técnicas y de coordinación de forma oportuna.
-- 
 
 
