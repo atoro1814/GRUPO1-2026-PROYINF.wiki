@@ -137,11 +137,13 @@ Como se concluyó en el Alpha *Equipo*, aún falta definir un modelo de liderazg
 ## Alpha Interesados (Stakeholders)
 
 ### Estados posibles del alpha
-- **
-- **
-- **
-- **
-- **
+- **Reconocido (Recognized):**
+- **Representado (Represented):**
+- **Involucrado (Involved):**
+- **En Acuerdo (In agreement):**
+- **Satisfechos con la implementación (Satisfied for Deployment):**
+- **Satisfecho con el uso (Satisfied in Use):**
+
 
 ### Estado actual propuesto
 
