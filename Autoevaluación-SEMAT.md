@@ -1,6 +1,6 @@
 # Autoevaluación SEMAT - Estado Inicial
 
-## Alpha Equipo
+## Alpha: Equipo
 
 ### Estados posibles del alpha
 - **Seeded (Sembrado):** La misión del equipo está clara y se han identificado los perfiles o habilidades necesarias para el proyecto.
@@ -35,7 +35,7 @@ Por estas razones, se concluye que el alpha **Equipo** aún no cumple completame
 
 ---
 
-## Alpha Sistema de Software
+## Alpha: Sistema de Software
 
 ### Estados posibles del alpha
 - **Architecture Selected (Arquitectura Seleccionada):** Se han tomado y justificado las principales decisiones técnicas y estructurales del sistema.
@@ -70,7 +70,7 @@ Si bien la existencia de una versión ejecutable podría sugerir cercanía con e
 
 ---
 
-## Alpha Requisitos
+## Alpha: Requisitos
 
 ### Estados posibles del alpha
 - **Conceived (Concebidos):** Se ha identificado la necesidad de un nuevo sistema y sus principales stakeholders están de acuerdo en explorarla.
@@ -104,7 +104,7 @@ Sin embargo, para consolidar el estado **Coherent** y avanzar firmemente hacia *
 
 ---
 
-## Alpha Forma de Trabajo 
+## Alpha: Forma de Trabajo 
 
 ### Estados posibles del alpha
 - **Principles Established (Principios Establecidos):** Se han acordado los principios y restricciones fundamentales sobre cómo trabajará el equipo.
@@ -135,7 +135,7 @@ Como se concluyó en el Alpha *Equipo*, aún falta definir un modelo de liderazg
 
 ---
 
-## Alpha Interesados (Stakeholders)
+## Alpha: Interesados (Stakeholders)
 
 ### Estados posibles del alpha
 - **Reconocido (Recognized):** Se han identificado las partes interesadas.
