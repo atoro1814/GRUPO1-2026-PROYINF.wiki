@@ -4,5 +4,5 @@ Consideramos que este alpha es el más importante porque es un pilar que sostien
 # Alpha: Forma de Trabajo 
 Este alpha nos permite visualizar que carecemos de un flujo de trabajo estandarizado , esto puede generar problemas al momento de programar e integrar código, afectando directamente el ritmo de avance. Esto nos exige a definir un flujo de control de estricto como GitHub Flow  y establecer claramente las reglas ppara los commits y las revisiones de código mediante Pull Requests
 
-# Sistema De Software 
+# Alpha: Sistema De Software 
 Este alpha también es critico, ya que este es el mayor riesgo del proyecto en este momento. Continuar con el código concentrado en un único archivo monolítico hará imposible escalar o mantener el software. Implementar nuevas historias de usuario sobre una base sin estructura, generará conflictos de código cuando varios integrantes intenten programar al mismo tiempo. La medida que hay que hacer es modularizar el sistema inmediatamente, separando las responsabilidades del código actual en múltiples archivos.
