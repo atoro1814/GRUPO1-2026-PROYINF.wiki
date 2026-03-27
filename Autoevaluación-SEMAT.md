@@ -137,12 +137,12 @@ Como se concluyó en el Alpha *Equipo*, aún falta definir un modelo de liderazg
 ## Alpha Interesados (Stakeholders)
 
 ### Estados posibles del alpha
-- **Reconocido (Recognized):**
-- **Representado (Represented):**
-- **Involucrado (Involved):**
-- **En Acuerdo (In agreement):**
-- **Satisfechos con la implementación (Satisfied for Deployment):**
-- **Satisfecho con el uso (Satisfied in Use):**
+- **Reconocido (Recognized):** Se han identificado las partes interesadas.
+- **Representado (Represented):** Se acuerdan mecanismos para involucrar a las partes designadas y se ha designado representantes de las partes interesadas.
+- **Involucrado (Involved):** Los representantes de las partes interesadas participan activamente en el trabajo y cumplen con sus responsabilidades (feedback).
+- **En Acuerdo (In agreement):** Los representantes de las partes interesadas están de acuerdo con el estado del sistema.
+- **Satisfechos con la implementación (Satisfied for Deployment):** Se han cumplido las expectativas mínimas de los representantes de las partes interesadas.
+- **Satisfecho con el uso (Satisfied in Use):** Se ha cumplido o superado las expectativas mínimas de las partes interesadas.
 
 
 ### Estado actual propuesto
