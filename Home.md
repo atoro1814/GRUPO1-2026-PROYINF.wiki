@@ -1,5 +1,3 @@
-Wiki Grupo 1
-
 # Segundo Semestre del 2025
 
 En primera etapa, se trabajó:
