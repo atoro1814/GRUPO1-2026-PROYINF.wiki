@@ -1,5 +1,7 @@
 # Wiki Grupo 1
 
+# Segundo Semestre del 2025
+
 En primera etapa, se trabajó:
 
 [Actores relevantes](https://github.com/atoro1814/GRUPO10-2025-PROYINF/wiki/Actores-relevantes)
