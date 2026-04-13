@@ -23,7 +23,7 @@ En la quinta etapa se agregó:
 
 [Resultados Finales](https://github.com/atoro1814/GRUPO10-2025-PROYINF/wiki/Resultados-Finales)
 
-# Semestre 2026_1
+# Primer Semestre del 2026
 
 ## Hito 1:
 
