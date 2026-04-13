@@ -1,4 +1,4 @@
-#Wiki Grupo 1
+# Wiki Grupo 1
 
 En primera etapa, se trabajó:
 
