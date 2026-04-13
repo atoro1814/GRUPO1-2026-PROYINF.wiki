@@ -1,4 +1,4 @@
-# Wiki Grupo 1
+Wiki Grupo 1
 
 # Segundo Semestre del 2025
 
