@@ -32,3 +32,6 @@ En la quinta etapa se agregó:
 [Tabla De Requisitos](https://github.com/atoro1814/GRUPO1-2026-PROYINF/wiki/Tabla-de-requisitos)
 
 [3 alphas más importantes](https://github.com/atoro1814/GRUPO1-2026-PROYINF/wiki/Los-3-Alphas-m%C3%A1s-importantes)
+
+## Hito 2: 
+[Tabla de Alcance](https://github.com/atoro1814/GRUPO1-2026-PROYINF/wiki/Tabla-de-Alcance)
