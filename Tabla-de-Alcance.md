@@ -1,1 +1,1 @@
-link: [Tabla de alcance](https://tablero-digital.dcc.uchile.cl/invite/board/201/9881bcccc5cca83b)
+Link directo a la tabla de alcance: [Tabla de alcance](https://tablero-digital.dcc.uchile.cl/invite/board/201/9881bcccc5cca83b)
