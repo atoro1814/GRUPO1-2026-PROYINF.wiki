@@ -34,4 +34,8 @@ En la quinta etapa se agregó:
 [3 alphas más importantes](https://github.com/atoro1814/GRUPO1-2026-PROYINF/wiki/Los-3-Alphas-m%C3%A1s-importantes)
 
 ## Hito 2: 
+
 [Tabla de Alcance](https://github.com/atoro1814/GRUPO1-2026-PROYINF/wiki/Tabla-de-Alcance)
+[Actualización Diagrama de Contexto](https://github.com/atoro1814/GRUPO1-2026-PROYINF/wiki/Diagrama-de-Contexto)
+[Actualización Modelo de Dominio](https://github.com/atoro1814/GRUPO1-2026-PROYINF/wiki/Modelo-de-Dominio)
+[Proceso descrito por el Cliente](https://github.com/atoro1814/GRUPO1-2026-PROYINF/wiki/Proceso-descrito-por-el-Cliente)
