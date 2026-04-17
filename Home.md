@@ -42,3 +42,5 @@ En la quinta etapa se agregó:
 [Actualización Modelo de Dominio](https://github.com/atoro1814/GRUPO1-2026-PROYINF/wiki/Modelo-de-Dominio)
 
 [Proceso descrito por el Cliente](https://github.com/atoro1814/GRUPO1-2026-PROYINF/wiki/Proceso-descrito-por-el-Cliente)
+
+[Estimación de HUs](https://github.com/atoro1814/GRUPO1-2026-PROYINF/wiki/Estimaci%C3%B3n-de-HUs)
