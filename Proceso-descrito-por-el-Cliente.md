@@ -27,3 +27,7 @@ Una vez firmados y validados los documentos, se realiza la **Activación**, crea
 
 ### 7. Cobranza y Pago de Cuotas
 Durante la vida del préstamo, el sistema gestiona la **Cobranza** notificando al cliente sobre vencimientos futuros o atrasos a través de diversos canales digitales (SMS, WhatsApp, Mail, App). El cliente realiza el **Pago de Cuotas** a través de portales de pago externos integrados (como Transbank o Servipag), tras lo cual el pago es validado según las reglas de negocio e informado al Sistema Core.
+
+---
+
+<img width="850" height="548" alt="imagen" src="https://github.com/user-attachments/assets/839350e8-a4f8-4344-984d-1638baad6bec" />
