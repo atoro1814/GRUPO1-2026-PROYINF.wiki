@@ -2,7 +2,7 @@
 
 ---
 
-# SUPUESTOS DEL MODELO (Retroalimentación - Semestre 2025.02)
+# Supuestos del Modelo (Retroalimentación - 2025.02)
 Con el fin de minimizar las ambiguedades que puedan surgir, se indica lo siguiente:
 
 - Se asume que el cliente podrá hacer solamente una solicitud a la vez, pues no se contempla el hecho de mostrar varias vistas en simultáneo como para realizar más de una solicitud.
