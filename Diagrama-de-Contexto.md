@@ -6,8 +6,6 @@
 # Actualización (Hito 2 - 2026.01)
 Las actualizaciones reflejan el cambio en las fronteras del sistema introducido por los nuevos requerimientos. El sistema deja de ser un receptor pasivo de información y pasa a requerir integraciones tempranas para nutrir su motor de recomendaciones, así como nuevos servicios externos para automatizar el procesamiento de documentos adjuntos.
 
----
-
 <img width="1791" height="1081" alt="DCV2 0 1 drawio" src="https://github.com/user-attachments/assets/43283e50-46b0-485a-8308-822095f43907" />
 
 ---
