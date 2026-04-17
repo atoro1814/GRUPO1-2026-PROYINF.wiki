@@ -15,16 +15,16 @@ Con el fin de minimizar las ambiguedades que puedan surgir, se indica lo siguien
 
 ---
 
-<img width="1814" height="1948" alt="Modelo de Dominio" src="https://github.com/user-attachments/assets/6f70a898-c3b6-4ee0-95e3-a11f7da314fa" />
-
----
-
 # Actualización
 
 La evolución de la arquitectura responde a la introducción de nuevos requerimientos de negocio orientados a transformar el sistema de un flujo puramente transaccional (basado en la entrada manual del usuario) a un sistema inteligente y proactivo. Los dos pilares de esta actualización son:
 
 1. **Simulación y Oferta Personalizada:** Recomendación automatizada de montos y plazos[cite: 216].
 2. **Captura Digital de Antecedentes:** Extracción automatizada de datos desde documentos adjuntos (OCR/Parsing).
+
+<img width="1814" height="1948" alt="Modelo de Dominio" src="https://github.com/user-attachments/assets/6f70a898-c3b6-4ee0-95e3-a11f7da314fa" />
+
+---
 
 ## Detalle de los Cambios Arquitectónicos
 
