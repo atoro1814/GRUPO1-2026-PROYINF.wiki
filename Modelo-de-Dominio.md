@@ -19,7 +19,7 @@ Con el fin de minimizar las ambiguedades que puedan surgir, se indica lo siguien
 
 La evolución de la arquitectura responde a la introducción de nuevos requerimientos de negocio orientados a transformar el sistema de un flujo puramente transaccional (basado en la entrada manual del usuario) a un sistema inteligente y proactivo. Los dos pilares de esta actualización son:
 
-1. **Simulación y Oferta Personalizada:** Recomendación automatizada de montos y plazos[cite: 216].
+1. **Simulación y Oferta Personalizada:** Recomendación automatizada de montos y plazos.
 2. **Captura Digital de Antecedentes:** Extracción automatizada de datos desde documentos adjuntos (OCR/Parsing).
 
 ---
