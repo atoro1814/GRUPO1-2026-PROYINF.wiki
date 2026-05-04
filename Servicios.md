@@ -10,7 +10,7 @@ Salvo los endpoints de administración y OCR, todos reciben y devuelven JSON. Lo
  
 | Verbo | Endpoint | Descripción | HU |
 |---|---|---|---|
-| POST | `/login` | Autenticación por RUT | — |
+| POST | `/login` | Autenticación por RUT | HU-01 |
 | POST | `/apply` | Enviar solicitud de préstamo | HU-02 |
 | GET | `/applicant/:id` | Obtener datos, cuotas y notificaciones | — |
 | POST | `/sign` | Firma digital del contrato | HU-03 |
