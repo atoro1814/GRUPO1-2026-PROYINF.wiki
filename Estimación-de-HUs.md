@@ -21,7 +21,7 @@ Los puntos representan **esfuerzo relativo**, considerando trabajo, complejidad 
 | HU-10: Carga de Antecedentes de Ingresos | **8** | Historia grande que incluye subida de hasta 3 PDFs de liquidaciones, integración con OCR de ingresos, extracción de campos específicos, cálculo del ingreso promedio y verificación por parte del usuario. Alta complejidad y dependencia de un servicio externo. |
 | HU-11: Revisión de Solicitud Automatizada | **5** | Historia compleja que extiende la vista de detalle de la solicitud para mostrar una sección de captura automatizada, distinguiendo entre datos OCR y corregidos manualmente, y dando acceso a documentos originales. Afecta varias capas del sistema, pero con menos incertidumbre que las HUs de carga + OCR. |
 
-
+---
 
 ### HU de mayor prioridad: HU-07 — Carga Automatizada de Datos Personales
 
@@ -47,7 +47,7 @@ Además, varias de las otras HUs definidas (verificación y edición de datos ex
   - Manejar estados básicos: sin archivo, archivo seleccionado, error de validación.
   - Mostrar nombre del archivo seleccionado.
 
-- [ ] **T3 – Endpoint/backend para recibir y enviar archivos al sistema de verificación**
+- [ ] **T3 – Endpoint backend para recibir y enviar archivos al sistema de verificación**
   - Crear o adaptar el endpoint que reciba los PDFs de la CI.
   - Desde el backend, llamar al sistema de verificación / OCR de identidad.
   - Manejar errores de respuesta del servicio externo (timeout, error, formato no válido).
@@ -69,3 +69,51 @@ Además, varias de las otras HUs definidas (verificación y edición de datos ex
   - Probar el flujo completo con distintos archivos de CI.
   - Verificar el comportamiento ante errores del OCR y archivos no válidos.
   - Ajustar mensajes de error y textos de ayuda según sea necesario.
+
+---
+
+### Segunda HU de mayor prioridad: HU-10 — Carga de Antecedentes de Ingresos
+
+HU-10 fue seleccionada como la historia de mayor prioridad del hito porque complementa directamente a HU-07 en el flujo principal de solicitud: si HU-07 automatiza la identidad del cliente, HU-10 automatiza su acreditación de ingresos, que es el otro dato crítico que el banco necesita para evaluar capacidad de pago.
+
+Sin HU-10, el campo income del formulario sigue siendo ingreso manual no verificado, lo que reduce la confiabilidad del dato y obliga al ejecutivo a validarlo manualmente después. Además, HU-11 (Revisión de Solicitud Automatizada, 5 pts) depende de que existan datos OCR de ingresos para mostrarlos diferenciados de los corregidos manualmente, por lo que HU-10 la desbloquea directamente. HU-08 y HU-09 son de menor prioridad porque dependen de HU-07, que corresponde a otro integrante.
+
+
+### Descomposición en tareas — HU-10
+
+- [ ] **T1 – Diseño de la vista de carga de liquidaciones**
+  - Diseñar la sección donde el cliente sube hasta 3 archivos PDF de liquidaciones de sueldo.
+  - Definir validaciones básicas en el frontend: formato PDF, tamaño máximo, mínimo 1 archivo.
+  - Definir mensajes de ayuda y estados visuales (sin archivo, seleccionado, procesando, error).
+
+- [ ] **T2 – Implementar subida de archivos en frontend**
+  - Implementar 3 campos de subida de archivos (uno por liquidación).
+  - Manejar estados: sin archivo, archivo seleccionado, error de validación.
+  - Mostrar nombre del archivo seleccionado en cada campo.
+
+- [ ] **T3 – Endpoint backend para recibir liquidaciones y llamar al OCR**
+  - Crear `POST /api/ocr/income` que reciba hasta 3 PDFs de liquidaciones.
+  - Desde el backend, llamar al servicio OCR por cada archivo para extraer `ingreso_neto` / `alcance_líquido`.
+  - Manejar errores del servicio externo (timeout, formato no válido, campo no encontrado).
+
+- [ ] **T4 –  Procesamiento de la respuesta OCR de ingresos**
+  - Mapear el campo de ingreso neto devuelto por el OCR para cada liquidación.
+  - Incorporar nivel de `confidence` por cada monto extraído.
+  - Calcular el promedio automáticamente con los montos disponibles.
+  - Definir umbral de confianza bajo el cual el campo queda marcado para revisión manual.
+
+- [ ] **T5 – Mostrar resumen financiero precargado en la UI**
+  - Mostrar los 3 ingresos extraídos individualmente con su nivel de confianza visual.
+  - Mostrar el promedio calculado de forma destacada.
+  - Permitir edición de cada monto individual en caso de baja confianza (criterio de aceptación).
+
+- [ ] **T6 – Persistir ingresos individuales y promedio en la BD**
+  - Crear tabla `income_records` para guardar los montos individuales, nivel de confianza y si fue corregido manualmente.
+  - Actualizar el campo `income` en `applicants` con el promedio calculado.
+  - Asegurar que los datos queden disponibles para HU-11 (revisión del ejecutivo).
+
+- [ ] **T7 – Pruebas y ajustes**
+  - Probar el flujo completo con distintos PDFs de liquidaciones
+  - Verificar el comportamiento con menos de 3 archivos y con errores del OCR.
+  - Ajustar mensajes de error y textos de ayuda.
+
