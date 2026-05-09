@@ -25,7 +25,7 @@ En la quinta etapa se agregó:
 
 # Primer Semestre del 2026
 
-## Hito 1:
+## Hito 1
 
 [Autoevaluación SEMAT](https://github.com/atoro1814/GRUPO1-2026-PROYINF/wiki/Autoevaluaci%C3%B3n-SEMAT)
 
@@ -33,7 +33,7 @@ En la quinta etapa se agregó:
 
 [3 alphas más importantes](https://github.com/atoro1814/GRUPO1-2026-PROYINF/wiki/Los-3-Alphas-m%C3%A1s-importantes)
 
-## Hito 2: 
+## Hito 2
 
 [Tabla de Alcance](https://github.com/atoro1814/GRUPO1-2026-PROYINF/wiki/Tabla-de-Alcance)
 
@@ -44,3 +44,11 @@ En la quinta etapa se agregó:
 [Proceso descrito por el Cliente](https://github.com/atoro1814/GRUPO1-2026-PROYINF/wiki/Proceso-descrito-por-el-Cliente)
 
 [Estimación de HUs](https://github.com/atoro1814/GRUPO1-2026-PROYINF/wiki/Estimaci%C3%B3n-de-HUs)
+
+## Hito 3
+
+[Estimación de HUs](https://github.com/atoro1814/GRUPO1-2026-PROYINF/wiki/Estimaci%C3%B3n-de-HUs): Justificación de la segunda HU a trabajar con su segementación en tareas.
+
+[Servicios](https://github.com/atoro1814/GRUPO10-2025-PROYINF/wiki/Servicios): Actualización conforme a la arquitectura MVC adoptada. Puesta al día de rutas incongruentes/faltantes.
+
+
