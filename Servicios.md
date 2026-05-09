@@ -19,6 +19,8 @@ Salvo los endpoints de administración y OCR, todos reciben y devuelven JSON. Lo
 | POST | `/admin/status` | Aprobar o rechazar una solicitud | — |
 | POST | `/admin/disburse` | Desembolsar fondos al cliente | HU-05 |
 | POST | `/api/ocr` | Procesar imágenes de cédula | HU-07 |
+| POST | `/api/ocr/income` | Procesar OCR de liquidaciones de sueldo | HU-10 |
+| PATCH | `/api/ocr/income/:id` | Corregir monto de una liquidación | HU-10 |
  
 ---
  
@@ -28,6 +30,7 @@ Permite al cliente acceder a su dashboard buscando su perfil por RUT.
  
 - **Endpoint:** `/login`
 - **Verbo HTTP:** `POST`
+
 ### Request Body
  
 ```json
@@ -74,6 +77,7 @@ Recibe el formulario completo del cliente, crea el solicitante en la base de dat
 - **Endpoint:** `/apply`
 - **Verbo HTTP:** `POST`
 - **Content-Type:** `multipart/form-data`
+
 ### Request Body (form-data)
  
 | Campo | Tipo | Requerido | Descripción |
@@ -114,6 +118,7 @@ Devuelve en una sola llamada los datos del usuario, su calendario de cuotas y su
  
 - **Endpoint:** `/applicant/:id`
 - **Verbo HTTP:** `GET`
+
 ### Parámetro de URL
  
 | Parámetro | Descripción |
@@ -182,6 +187,7 @@ Formaliza el contrato actualizando el estado del solicitante a `signed`. Solo pu
  
 - **Endpoint:** `/sign`
 - **Verbo HTTP:** `POST`
+
 ### Request Body
  
 ```json
@@ -215,6 +221,7 @@ Procesa el pago de una cuota específica y actualiza su estado a `paid`. Si al p
  
 - **Endpoint:** `/pay-installment`
 - **Verbo HTTP:** `POST`
+
 ### Request Body
  
 ```json
@@ -256,6 +263,7 @@ Devuelve todos los solicitantes registrados, ordenados por fecha de creación de
  
 - **Endpoint:** `/admin/applicants`
 - **Verbo HTTP:** `GET`
+
 ### Respuestas
  
 **200 OK**
@@ -282,6 +290,7 @@ Actualiza el estado de un solicitante a `approved` o `rejected` y genera una not
  
 - **Endpoint:** `/admin/status`
 - **Verbo HTTP:** `POST`
+
 ### Request Body
  
 ```json
@@ -310,6 +319,7 @@ Marca el préstamo como `disbursed` y registra la fecha de desembolso. Solo pued
  
 - **Endpoint:** `/admin/disburse`
 - **Verbo HTTP:** `POST`
+
 ### Request Body
  
 ```json
@@ -344,6 +354,7 @@ Recibe las imágenes de ambas caras de la cédula de identidad y extrae los dato
 - **Endpoint:** `/api/ocr`
 - **Verbo HTTP:** `POST`
 - **Content-Type:** `multipart/form-data`
+
 ### Request Body (form-data)
  
 | Campo | Tipo | Requerido | Descripción |
@@ -378,6 +389,134 @@ Recibe las imágenes de ambas caras de la cédula de identidad y extrae los dato
 {
   "success": false,
   "message": "Error procesando los documentos"
+}
+```
+ 
+---
+ 
+## 10. Procesamiento OCR de Liquidaciones de Sueldo (HU-10)
+ 
+Recibe hasta 3 archivos PDF de liquidaciones de sueldo, extrae el monto de ingreso neto de cada una mediante OCR, calcula el promedio automáticamente y lo persiste como `income` del solicitante. Cada monto incluye un nivel de confianza; los que queden bajo el umbral de **0.75** se marcan con `needs_review: true` para que el frontend los destaque visualmente.
+
+La integración con un servicio OCR externo (ej. AWS Textract, Google Vision) está pendiente; actualmente devuelve montos simulados con un retardo de 500ms por archivo.
+ 
+- **Endpoint:** `/api/ocr/income`
+- **Verbo HTTP:** `POST`
+- **Content-Type:** `multipart/form-data`
+
+### Request Body (form-data)
+ 
+| Campo | Tipo | Requerido | Descripción |
+|---|---|---|---|
+| `applicantId` | number | ✓ | ID del solicitante al que pertenecen las liquidaciones |
+| `liquidaciones` | file[] | ✓ | Entre 1 y 3 archivos PDF de liquidaciones de sueldo |
+ 
+### Respuestas
+ 
+**200 OK** — Liquidaciones procesadas. El campo `confidence` va de `0.0` a `1.0`. El flag `needs_review` indica si alguna liquidación requiere revisión manual.
+```json
+{
+  "success": true,
+  "liquidaciones": [
+    { "id": 1, "liquidacion_number": 1, "amount": 750000, "confidence": 0.92, "needs_review": false },
+    { "id": 2, "liquidacion_number": 2, "amount": 680000, "confidence": 0.71, "needs_review": true },
+    { "id": 3, "liquidacion_number": 3, "amount": 810000, "confidence": 0.88, "needs_review": false }
+  ],
+  "ingreso_promedio": 746667,
+  "needs_review": true
+}
+```
+ 
+**400 Bad Request** — Falta `applicantId`, no se enviaron archivos o se enviaron más de 3.
+```json
+{
+  "success": false,
+  "message": "Debes subir al menos una liquidación."
+}
+```
+ 
+**404 Not Found** — No existe un solicitante con el `applicantId` enviado.
+```json
+{
+  "success": false,
+  "message": "Solicitante no encontrado."
+}
+```
+ 
+**500 Internal Server Error** — Error al procesar las liquidaciones.
+```json
+{
+  "success": false,
+  "message": "Error procesando las liquidaciones."
+}
+```
+ 
+---
+ 
+## 11. Corrección Manual de Monto de Liquidación (HU-10)
+ 
+Permite corregir el monto de una liquidación específica cuando el OCR lo identificó incorrectamente. Al corregir, el promedio de ingresos del solicitante se recalcula automáticamente y se actualiza en `applicants.income`. El registro queda marcado con `manually_corrected: true`, lo que permite a HU-11 distinguir entre datos OCR originales y datos corregidos por el usuario.
+ 
+- **Endpoint:** `/api/ocr/income/:id`
+- **Verbo HTTP:** `PATCH`
+
+### Parámetro de URL
+ 
+| Parámetro | Descripción |
+|---|---|
+| `id` | ID del registro en `income_records` a corregir |
+ 
+**Ejemplo:** `PATCH /api/ocr/income/2`
+ 
+### Request Body
+ 
+```json
+{
+  "applicantId": 45,
+  "amount": 720000
+}
+```
+ 
+### Respuestas
+ 
+**200 OK** — Monto corregido y promedio recalculado.
+```json
+{
+  "success": true,
+  "updated_record": {
+    "id": 2,
+    "applicant_id": 45,
+    "liquidacion_number": 2,
+    "amount": 720000,
+    "confidence": 0.71,
+    "manually_corrected": true,
+    "created_at": "2025-07-01T10:00:00.000Z"
+  },
+  "ingreso_promedio": 760000
+}
+```
+ 
+**400 Bad Request** — El monto no es válido o falta `applicantId`.
+```json
+{
+  "success": false,
+  "message": "El monto ingresado no es válido."
+}
+```
+ 
+**404 Not Found** — No existe un registro con ese ID.
+```json
+{
+  "success": false,
+  "message": "Registro de liquidación no encontrado."
+}
+```
+ 
+**500 Internal Server Error**
+```json
+{
+  "success": false,
+  "message": "Error al corregir el monto."
 }
 ```
  
