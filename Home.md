@@ -47,8 +47,8 @@ En la quinta etapa se agregó:
 
 ## Hito 3
 
-[Estimación de HUs](https://github.com/atoro1814/GRUPO1-2026-PROYINF/wiki/Estimaci%C3%B3n-de-HUs): Justificación de la segunda HU a trabajar con su segmentación en tareas.
+[Justificación y segmentación en tareas de la segunda HU a trabajar a raíz de la Estimación previa](https://github.com/atoro1814/GRUPO1-2026-PROYINF/wiki/Estimaci%C3%B3n-de-HUs)
 
-[Servicios](https://github.com/atoro1814/GRUPO10-2025-PROYINF/wiki/Servicios): Actualización conforme a la arquitectura MVC adoptada. Puesta al día de rutas incongruentes/faltantes.
+[Actualización de Servicios conforme a la arquitectura MVC adoptada. Puesta al día de rutas incongruentes/faltantes](https://github.com/atoro1814/GRUPO10-2025-PROYINF/wiki/Servicios)
 
 
