@@ -395,27 +395,25 @@ Recibe las imágenes de ambas caras de la cédula de identidad y extrae los dato
 ---
  
 ## 10. Procesamiento OCR de Liquidaciones de Sueldo (HU-10)
-
-Recibe hasta 3 archivos PDF de liquidaciones de sueldo, extrae el monto de ingreso neto de cada una mediante OCR y calcula el promedio automáticamente. Cada monto incluye un nivel de confianza; los que queden bajo el umbral de **0.75** se marcan con `needs_review: true` para que el frontend los destaque visualmente.
-
-El campo `applicantId` es **opcional**. Si se envía, los resultados se persisten en BD y se actualiza `income` del solicitante; si no se envía, el OCR se ejecuta igualmente pero sin persistir nada, lo que permite al frontend previsualizar los resultados antes de asociarlos a una solicitud. El flag `persisted` en la respuesta indica cuál de los dos casos ocurrió.
+ 
+Recibe hasta 3 archivos PDF de liquidaciones de sueldo, extrae el monto de ingreso neto de cada una mediante OCR, calcula el promedio automáticamente y lo persiste como `income` del solicitante. Cada monto incluye un nivel de confianza; los que queden bajo el umbral de **0.75** se marcan con `needs_review: true` para que el frontend los destaque visualmente.
 
 La integración con un servicio OCR externo (ej. AWS Textract, Google Vision) está pendiente; actualmente devuelve montos simulados con un retardo de 500ms por archivo.
-
+ 
 - **Endpoint:** `/api/ocr/income`
 - **Verbo HTTP:** `POST`
 - **Content-Type:** `multipart/form-data`
 
 ### Request Body (form-data)
-
+ 
 | Campo | Tipo | Requerido | Descripción |
 |---|---|---|---|
-| `applicantId` | number | — | ID del solicitante. Si se omite, los resultados no se persisten en BD. |
+| `applicantId` | number | ✓ | ID del solicitante al que pertenecen las liquidaciones |
 | `liquidaciones` | file[] | ✓ | Entre 1 y 3 archivos PDF de liquidaciones de sueldo |
-
+ 
 ### Respuestas
-
-**200 OK con `applicantId`** — OCR procesado y resultados persistidos. Los `id` corresponden a registros reales en `income_records`.
+ 
+**200 OK** — Liquidaciones procesadas. El campo `confidence` va de `0.0` a `1.0`. El flag `needs_review` indica si alguna liquidación requiere revisión manual.
 ```json
 {
   "success": true,
@@ -425,41 +423,26 @@ La integración con un servicio OCR externo (ej. AWS Textract, Google Vision) es
     { "id": 3, "liquidacion_number": 3, "amount": 810000, "confidence": 0.88, "needs_review": false }
   ],
   "ingreso_promedio": 746667,
-  "needs_review": true,
-  "persisted": true
+  "needs_review": true
 }
 ```
-
-**200 OK sin `applicantId`** — OCR procesado sin persistencia. Los `id` son `null` y el promedio es referencial.
-```json
-{
-  "success": true,
-  "liquidaciones": [
-    { "id": null, "liquidacion_number": 1, "amount": 750000, "confidence": 0.92, "needs_review": false },
-    { "id": null, "liquidacion_number": 2, "amount": 680000, "confidence": 0.71, "needs_review": true }
-  ],
-  "ingreso_promedio": 715000,
-  "needs_review": true,
-  "persisted": false
-}
-```
-
-**400 Bad Request** — No se enviaron archivos o se enviaron más de 3.
+ 
+**400 Bad Request** — Falta `applicantId`, no se enviaron archivos o se enviaron más de 3.
 ```json
 {
   "success": false,
   "message": "Debes subir al menos una liquidación."
 }
 ```
-
-**404 Not Found** — Se envió `applicantId` pero no existe un solicitante con ese ID.
+ 
+**404 Not Found** — No existe un solicitante con el `applicantId` enviado.
 ```json
 {
   "success": false,
   "message": "Solicitante no encontrado."
 }
 ```
-
+ 
 **500 Internal Server Error** — Error al procesar las liquidaciones.
 ```json
 {
