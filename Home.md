@@ -51,4 +51,7 @@ En la quinta etapa se agregó:
 
 [Actualización de Servicios conforme a la arquitectura MVC adoptada. Puesta al día de rutas incongruentes/faltantes](https://github.com/atoro1814/GRUPO10-2025-PROYINF/wiki/Servicios)
 
+[Diseño De Casos de pruebas](https://github.com/atoro1814/GRUPO10-2025-PROYINF/wiki/Servicios)
+
+
 
