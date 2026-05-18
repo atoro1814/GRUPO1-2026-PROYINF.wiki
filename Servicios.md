@@ -1,5 +1,3 @@
-# Documentación de Servicios (API)
- 
 Esta página documenta la API RESTful del proyecto de Préstamos de Consumo Digitales. Todos los endpoints aquí descritos están implementados en el backend (`mvc-project/`) y corresponden a las rutas definidas en `src/routes/`.
  
 Salvo los endpoints de administración y OCR, todos reciben y devuelven JSON. Los endpoints que reciben archivos usan `multipart/form-data`.
