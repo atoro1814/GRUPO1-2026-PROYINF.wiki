@@ -1,5 +1,3 @@
-# Proceso Descrito por el Cliente (Flujo End-to-End)
-
 El siguiente flujo describe el ciclo de vida completo de un Préstamo de Consumo Digital desde la perspectiva del proceso de negocio, integrando tanto los requerimientos base como las nuevas capacidades de automatización e inteligencia del sistema.
 
 ### 1. Campaña Preventiva (Paso Opcional)
