@@ -1,5 +1,3 @@
-# Diseño de Casos de Prueba Unitarios
-
 A continuación se detallan los casos de prueba diseñados para validar el funcionamiento de los endpoints de la API, aplicando técnicas de partición en clases de equivalencia y análisis de valores frontera.
 
 ## Endpoint 1: `/apply` (POST)
