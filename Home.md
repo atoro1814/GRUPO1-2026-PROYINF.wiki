@@ -53,5 +53,9 @@ En la quinta etapa se agregó:
 
 [Diseño De Casos de pruebas](https://github.com/atoro1814/GRUPO1-2026-PROYINF/wiki/Dise%C3%B1o-de-Casos-de-Prueba-Unitarios)
 
+## Hito 4
+
+[Evaluación de Arquitectura](https://github.com/atoro1814/GRUPO1-2026-PROYINF/wiki/Evaluaci%C3%B3n-de-Arquitectura)
+
 
 
