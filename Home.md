@@ -57,5 +57,7 @@ En la quinta etapa se agregó:
 
 [Evaluación de Arquitectura](https://github.com/atoro1814/GRUPO1-2026-PROYINF/wiki/Evaluaci%C3%B3n-de-Arquitectura)
 
+[Revisión de HUs trabajadas](https://github.com/atoro1814/GRUPO1-2026-PROYINF/wiki/Revisi%C3%B3n-de-HUs)
+
 
 
