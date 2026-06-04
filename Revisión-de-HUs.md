@@ -29,7 +29,7 @@ A solicitud del equipo de frontend, el endpoint `POST /api/ocr/income` fue modif
 **3. Hallazgo arquitectónico (Evaluación de Arquitectura — Hito 4):**
 El análisis de arquitectura identificó que la persistencia condicional introduce un riesgo: si el frontend llama al endpoint sin `applicantId` en el flujo real, el OCR se ejecuta y el usuario confirma los resultados, pero `income` queda como `NULL` en BD sin que el sistema lo informe. Los criterios de aceptación deben reflejar explícitamente que la confirmación final requiere `applicantId` para ser válida.
 
-## Versión actualizada
+## Versión actualizada (se registra en Issues y aquí)
 
 **Descripción (sin cambios):**
 Como Cliente solicitante de un préstamo quiero subir mis últimas 3 liquidaciones de sueldo para que la aplicación extraiga y cargue mi ingreso neto promedio automáticamente para simplificar la acreditación de ingresos y agilizar la evaluación de mi capacidad de pago por parte del banco.
@@ -85,7 +85,7 @@ El criterio de aceptación original de HU-07 mencionaba un umbral del 80% para m
 **2. Hallazgo arquitectónico — mock con valores fijos:**
 El análisis de arquitectura del Hito 4 identificó que el mock de HU-07 devuelve siempre los mismos valores fijos (`fullname: "JUAN PEREZ SOTO"`, `rut: "11.111.111-1"`, `address: "AV SIEMPRE VIVA 742"` con confianzas fijas de 0.98, 0.99 y 0.65 respectivamente), a diferencia del mock de HU-10 que simula variación aleatoria de confianza. Esto limita la capacidad de probar el comportamiento del sistema ante distintos escenarios de confianza en el frontend. Los criterios de aceptación deben reflejar explícitamente que el sistema opera con datos simulados y que el campo de dirección se usa deliberadamente como caso de baja confianza para validar el marcado visual.
 
-## Versión actualizada
+## Versión actualizada (se registra en Issues y aquí)
 
 **Descripción (sin cambios):**
 Como Cliente solicitante de un préstamo quiero subir una imagen de mi cédula de identidad (anverso y reverso) para que la aplicación complete mis datos personales automáticamente para agilizar el proceso de solicitud, reducir errores de digitación y evitar el ingreso manual de información.
