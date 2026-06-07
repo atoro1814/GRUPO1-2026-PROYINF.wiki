@@ -296,3 +296,99 @@ Como Cliente, quiero firmar digitalmente el contrato de préstamo y el pagaré m
 | `src/controllers/applicant.controller.js` | Sin modificaciones funcionales en código, ya que la validación de estado preexistente se alinea con la arquitectura, pero se actualiza su documentación interna y mapeo de requerimientos. |
 | Criterios de aceptación | Redacción corregida por completo para sincerar el alcance del MVP, formalizar la restricción de estados previos (`'approved'`) y reflejar el desacoplamiento de notificaciones. |
 
+# Iteración HU-02 — Completar Solicitud de Préstamo
+
+## Versión anterior
+
+**Descripción original:**
+Como Cliente, quiero ingresar mis antecedentes personales y adjuntar la documentación requerida, para poder completar correctamente la solicitud de préstamo.
+
+**Criterios de aceptación originales:**
+
+- Dado un cliente que accede al formulario de solicitud, cuando ingresa sus datos personales obligatorios (ej. nombre, RUT, correo), entonces el sistema los guarda y valida que no falte información requerida.
+- Dado un cliente que está completando la solicitud, cuando adjunta los documentos requeridos, entonces el sistema los almacena correctamente y confirma su carga con un mensaje de éxito.
+- Dado un cliente que completó el formulario y subió sus documentos, cuando intenta enviar la solicitud, entonces el sistema valida las reglas de admisibilidad antes de permitir el envío.
+
+## Decisión: Modificar
+
+## Justificación (Rationale)
+
+La modificación se justifica en base a dos tipos de evidencia:
+
+**1. Resultados de pruebas (Hito 3) — ambigüedad en el criterio de admisibilidad:**
+Las pruebas implementadas en `tests/test_apply_loan.py` validaron dos casos: éxito con plazo mínimo (meses = 1, valor límite inferior) y rechazo por RUT duplicado (HTTP 400). El tercer criterio original menciona "reglas de admisibilidad" sin especificar cuáles. En la implementación real, la única regla de admisibilidad activa en `POST /apply` es la **unicidad del RUT**: si el RUT ya existe en la tabla `applicants`, se rechaza con `400 Bad Request`. No existe integración con servicios externos de scoring, DICOM ni validación de ingresos mínimos en este endpoint. Esta ambigüedad puede llevar a interpretar que el sistema valida más de lo que realmente hace, generando expectativas incorrectas.
+
+**2. Hallazgo arquitectónico (Hito 4 — Concern 1, Concern 2 y Trade-off 1):**
+El análisis ATAM identificó dos hallazgos relevantes para HU-02. Primero, el endpoint `POST /apply` acepta cualquier RUT sin verificar la identidad del solicitante: no existe autenticación previa que confirme que quien envía el formulario es el titular del RUT ingresado. Esto constituye el Trade-off 1 documentado (Simplicidad de autenticación vs. Seguridad). Segundo, la creación de la solicitud es atómica: el controlador ejecuta la inserción del solicitante, sus documentos y su calendario de cuotas dentro de una transacción PostgreSQL (`BEGIN / COMMIT / ROLLBACK`), garantizando que no existan solicitudes en estado parcial ante un fallo. Este comportamiento correcto no estaba reflejado explícitamente en los criterios originales y debe quedar documentado.
+
+## Versión actualizada (se registra en Issues y aquí)
+
+**Descripción (sin cambios):**
+Como Cliente, quiero ingresar mis antecedentes personales y adjuntar la documentación requerida, para poder completar correctamente la solicitud de préstamo.
+
+**Criterios de aceptación actualizados:**
+
+- Dado un cliente que accede al formulario de solicitud (`POST /apply`), cuando ingresa sus datos personales, entonces el sistema valida que los campos obligatorios estén presentes (nombre completo, RUT, correo electrónico, monto y plazo en meses) y rechaza la solicitud con HTTP 400 si alguno falta.
+- Dado un cliente que intenta enviar una solicitud, cuando el sistema detecta que ya existe un registro con el mismo RUT en la base de datos, entonces rechaza el envío con HTTP 400 y el mensaje "Ya existe una solicitud con este RUT". Esta es la regla de admisibilidad implementada en el MVP; la validación de ingresos mínimos, scoring y consulta a DICOM quedan pendientes para etapas posteriores.
+- Dado un cliente que adjunta documentos al formulario, cuando envía la solicitud exitosamente, entonces el sistema almacena los archivos como `BYTEA` en la tabla `documents` de PostgreSQL, asociados al solicitante creado.
+- Dado que el sistema recibe una solicitud válida, cuando procesa el envío, entonces crea el solicitante, persiste sus documentos y genera su calendario de cuotas dentro de una **transacción atómica** (`BEGIN / COMMIT / ROLLBACK`), garantizando que ningún registro parcial quede en la base de datos ante un fallo durante el proceso.
+- Dado que no existe autenticación de identidad en la etapa actual de desarrollo (Trade-off 1 documentado en la Evaluación de Arquitectura), cuando un cliente envía su solicitud, entonces el sistema confía en los datos ingresados sin verificar que el RUT pertenece al solicitante; esta limitación de seguridad debe resolverse antes del despliegue en producción mediante la implementación de JWT o equivalente.
+
+## Cambios en artefactos
+
+| Artefacto | Cambio |
+|-----------|--------|
+| `src/controllers/applicant.controller.js` | Sin cambios en código. Se documenta que la transacción `BEGIN/COMMIT/ROLLBACK` ya presente en el método `apply` cubre correctamente la atomicidad de la operación. |
+| `tests/test_apply_loan.py` | Sin cambios. Los tests existentes (`test_apply_success_min_months`, `test_apply_error_duplicate_rut`) validan el flujo exitoso y la regla de admisibilidad de RUT único. |
+| Criterios de aceptación | Actualizados: enumeración explícita de campos obligatorios; especificación de la única regla de admisibilidad activa en MVP (RUT único); agregado criterio de atomicidad transaccional; documentada la limitación de seguridad por ausencia de autenticación de identidad con referencia al Trade-off 1 del ATAM. |
+| Documentación de Servicios (wiki) | La sección "2. Envío de Solicitud de Préstamo (HU-02)" ya documenta correctamente el endpoint; sin cambios requeridos. |
+
+
+# Iteración HU-01 — Simulación de Préstamo
+
+## Versión anterior
+
+**Descripción original:**
+Como Cliente, quiero simular distintos escenarios y condiciones de un préstamo para conocer sus características y elegir la opción que mejor se adapte a mis necesidades.
+
+**Criterios de aceptación originales:**
+
+- Dado un cliente que ingresa al simulador de préstamos, cuando selecciona un monto, plazo y tasa de interés, entonces el sistema muestra el detalle del préstamo (cuota mensual, total a pagar, intereses).
+- Dado un cliente que ya generó una simulación, cuando modifica alguna condición (ej. el plazo), entonces el sistema recalcula automáticamente las nuevas condiciones del préstamo.
+- Dado un cliente que está en el simulador, cuando compara distintos escenarios, entonces el sistema permite visualizar al menos dos opciones lado a lado para facilitar la elección.
+- Dado un cliente que obtiene una simulación válida, cuando decide continuar, entonces el sistema lo lleva directamente al proceso de solicitud del préstamo.
+
+## Decisión: Modificar
+
+## Justificación (Rationale)
+
+La modificación se justifica en base a dos tipos de evidencia:
+
+**1. Brecha entre criterio original e implementación real — tasa de interés:**
+El criterio original menciona que el cliente "selecciona un monto, plazo y **tasa de interés**". Sin embargo, la implementación actual en `public/index.html` define la tasa como una constante fija (`const rate = 0.015`) y la muestra al usuario únicamente como dato informativo ("Tasa de interés fija: 1.5%"). El cliente no puede modificarla. Este comportamiento responde a una decisión de arquitectura y negocio del MVP: la institución define una tasa única para el producto, por lo que no tiene sentido que el usuario la configure. El criterio debe actualizarse para reflejar que la tasa es fija y conocida, no un parámetro seleccionable.
+
+**2. Ausencia de pruebas automatizadas — HU puramente de frontend:**
+El Hito 3 produjo casos de prueba únicamente para endpoints backend (`/apply`, `/pay-installment`). HU-01 no generó ningún test porque su implementación es íntegramente client-side (JavaScript en el navegador, sin endpoint de backend). El "Diseño de Casos de Prueba Unitarios" de la wiki no incluye HU-01. Los criterios deben reconocer explícitamente que la lógica de cálculo reside en el frontend y no en un servicio backend, lo que implica que su validación es responsabilidad de pruebas de interfaz (no de las pruebas de API del proyecto).
+
+## Versión actualizada (se registra en Issues y aquí)
+
+**Descripción (sin cambios):**
+Como Cliente, quiero simular distintos escenarios y condiciones de un préstamo para conocer sus características y elegir la opción que mejor se adapte a mis necesidades.
+
+**Criterios de aceptación actualizados:**
+
+- Dado un cliente que ingresa al simulador de préstamos, cuando selecciona un monto y un plazo, entonces el sistema calcula y muestra en tiempo real la cuota mensual y el total a pagar, aplicando la tasa de interés fija institucional del 1.5% mensual (tasa no configurable por el usuario).
+- Dado un cliente que ya generó una simulación, cuando modifica el monto o el plazo, entonces el sistema recalcula automáticamente las nuevas condiciones del préstamo sin necesidad de recargar la página.
+- Dado un cliente que está en el simulador, cuando guarda un escenario, entonces el sistema permite visualizar y comparar hasta dos opciones simultáneamente lado a lado, mostrando para cada una el monto, plazo, cuota mensual y total a pagar.
+- Dado un cliente que obtiene una simulación válida, cuando decide continuar con ella, entonces el sistema transfiere automáticamente el monto y el plazo seleccionados al formulario de solicitud y lo lleva directamente al paso de completar la solicitud (HU-02).
+- Dado que la lógica de simulación se ejecuta íntegramente en el navegador del cliente (`public/index.html`), entonces no existe un endpoint de backend asociado a esta HU y su validación queda fuera del alcance de las pruebas de API del proyecto.
+
+## Cambios en artefactos
+
+| Artefacto | Cambio |
+|-----------|--------|
+| `public/index.html` | Sin cambios en código. Se documenta explícitamente que `const rate = 0.015` es la tasa fija institucional y que la lógica de cálculo (`calculateScenario`) es client-side. |
+| Criterios de aceptación | Eliminada la referencia a "selecciona una tasa de interés" reemplazada por "tasa fija institucional del 1.5% mensual"; agregado criterio explícito sobre arquitectura frontend-only y su implicancia para las pruebas. |
+
+---
+
