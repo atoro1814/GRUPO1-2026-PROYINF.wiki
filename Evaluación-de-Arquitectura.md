@@ -56,6 +56,16 @@ La centralización de datos en PostgreSQL y la separación MVC reducen la superf
 - **Cifrado de documentos en reposo:** Los archivos almacenados como `BYTEA` en PostgreSQL no están cifrados. Para datos de esta sensibilidad, se debería aplicar cifrado a nivel de columna o usar un servicio de almacenamiento con cifrado gestionado.
 - **HTTPS obligatorio:** En el entorno Docker actual no hay capa TLS. En producción, todas las comunicaciones deberían forzarse sobre HTTPS.
 
+**Escenario QAS:**
+| Componente | Descripción |
+|---|---|
+|**Fuente de estímulo**| Un usuario solicitante malintencionado o un atacante externo |
+|**Estímulo**| Intenta acceder a los datos sensibles de otra postulación modificando manualmente el parámetro del ID numérico en la URL del endpoint `GET /applicant/:id`|
+|**Entorno**| Sistema operando en producción bajo condiciones normales de ejecución|
+|**Artefacto**| El controlador de solicitantes (`applicant.controller.js`), el enrutador (`applicant.routes.js`) y la tabla `applicants` de PostgreSQL|
+|**Respuesta**| El sistema procesa la solicitud, pero debido a la falta de un token de sesión firmado (JWT), es incapaz de validar si el solicitante es el dueño legitimo de esos datos. Actualmente, el diseño responde devolviendo toda la información personal, cuotas y notificaciones asociadas a ese ID aleatorio|
+|**Medida de respuesta**| **Fallo en el atributo de seguridad:** El sistema expone la confidencialidad de los datos. Para mitigar este gap en la arquitectura, la medida esperada tras implementar los cambios sugeridos (JWT) debe ser del 0% de solicitudes expuestas a usuarios no autorizados y el rechazo de petición con un error `403 Forbidden` en menos de 1 segundo|
+
 ### Concern 2 — Confiabilidad
 
 **Cómo el diseño actual lo aborda:**
@@ -65,6 +75,16 @@ El uso de transacciones en las operaciones críticas garantiza que no existan es
 - **Validación de transiciones de estado:** Actualmente `POST /admin/status` acepta cualquier string como `status`, sin validar que la transición sea legal (por ejemplo, pasar de `closed` a `approved`). Sería necesario implementar una máquina de estados que rechace transiciones inválidas.
 - **Reintentos para notificaciones:** Las notificaciones fallidas se ignoran silenciosamente. Para un sistema bancario, sería preferible una cola de reintentos (ej. con un worker o una tabla de notificaciones pendientes) que garantice la entrega eventual.
 
+**Escenario QAS:**
+|Componente | Descripción|
+|---|---|
+|**Fuente del estímulo**| El propio sistema o un evento del usuario|
+|**Estímulo**| El servicio de correo electrónico o el proveedor de mensajería externo se cae o arroja un `timeout` justo en el momento en que se confirma el pago de una cuota (`payInstallment`) o se aprueba un estado|
+|**Entorno**| Sistema operando en producción bajo una carga normal de usuarios|
+|**Artefacto**| El controlador de solicitantes (`applicant.controller.js`), el servicio de mensajería (`notificaction.service.js`) y la tabla `notifications` de PostgreSQL|
+|**Respuesta**| Gracias al aislamiento con `.catch()`, la transacción principal de la base de datos no se cae y el pago de la cuota se registra con éxito. Sin embargo, el fallo de proveedor de correos es capturado de manera silenciosa: el sistema continúa la ejecución sin alerta al administrados y el cliente nunca recibe la información de su pago, quedando a ciegas sobre el estado de su transacción|
+|**Medida de respuesta**| **Fallo parcial en la confiabilidad de entrega:** Integridad de datos en la BD del 100% (evitando estados inconsistentes), pero con un 100% de pérdida del mensaje de notificación afectado. Para mitigar este gap tras los cambios sugeridos, la medida esperada es que el sistema encole automáticamente la notificación fallida en estado 'pending' para reintentos automáticos posteriores en menos de 5 minutos|
+
 ### Concern 3 — Precisión del OCR
 
 **Cómo el diseño actual lo aborda:**
@@ -73,6 +93,17 @@ El sistema implementa una capa de control de calidad a través del umbral de con
 **Qué cambios haría falta para abordarlo completamente:**
 - **Integración con servicio OCR real:** La simulación actual genera valores aleatorios, lo que hace imposible validar el comportamiento real del sistema. La integración con un proveedor externo es condición necesaria para que HU-07 y HU-10 cumplan sus criterios de aceptación en un entorno de producción.
 - **Validación de formato de campos extraídos:** El OCR podría devolver un RUT con formato incorrecto o un monto con caracteres no numéricos. Actualmente no hay validación del contenido extraído antes de persistirlo.
+
+**Escenarios QAS:**
+
+| Componente | Descripción|
+|---|---|
+|**Fuente de estímulo**| El cliente solicitante al interactuar con el frontend|
+|**Estímulo**| El usuario sube un liquidación de sueldo dañada o con tipografía inusual mediante el endpoint `POST /api/ocr/income`. Además, el frontend comete el error de invocar la ruta omitiendo el parámetro `applicantId` en el flujo definitivo
+|**Entorno**| Sistema operando en el entorno Docker bajo el flujo real de postulación financiera|
+|**Artefacto**| El controlador de OCR (`ocr.controller.js`), el modelo de ingresos (`income.model.js`) y la tabla `applicants` de PostgreSQL|
+|**Respuesta**| El motor de OCR procesa el documento y, al no contar con un validador de formato nativo posterior, lee un valor alfanumérico erróneo o un RUT corrupto. Adicionalmente, al no recibir el `applicantId`, el backend calcula el promedio financiero y responde con un código de éxito `200 OK`, pero la base de datos ignora la persistencia de forma silenciosa, dejando la solicitud con el campo `income` en `NULL` sin alertar al usuario|
+|**Medida de respuesta**|**Fallo crítico en la exactitud (Accuracy) e Integridad:** Los datos financieros no se guardan en la base de datos a pesar de que el sistema emitió una respuesta exitosa. Para mitigar este gap arquitectónico antes del despliegue en producción, la medida esperada tras aplicar las validaciones sugeridas es que el backend rechace la confirmación final si detecta formatos corruptos o si el `applicantId` está ausente en el flujo definitivo, impidiendo que el registro quede en `NULL`|
 
 ---
 
