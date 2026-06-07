@@ -111,3 +111,98 @@ Como Cliente solicitante de un préstamo quiero subir una imagen de mi cédula d
 | Documentación de Servicios (wiki) | Sección 9 ya documenta correctamente el endpoint y sus respuestas; sin cambios requeridos |
 
 ---
+
+# Iteración HU-06 — Notificaciones Automáticas del Proceso de Préstamo
+## Versión anterior
+**Descripción original**
+Como cliente, quiero recibir notificaciones automáticas por correo electrónico acerca del estado de mi préstamo, para mantenerme informado sobre los avances del proceso y estar al día con los pagos y vencimientos.
+
+**Criterios de aceptación originales:**
+
+- Dado un cliente que ha enviado una solicitud de préstamo, cuando la solicitud cambia de estado (por ejemplo: “en evaluación”, “aprobada” o “rechazada”), entonces el sistema debe enviar automáticamente una notificación informando el nuevo estado del préstamo.
+
+- Dado un cliente con cuotas pendientes, cuando se acerca la fecha de vencimiento (por ejemplo, 1 semana antes), entonces el sistema debe enviar un recordatorio automático indicando el monto y la fecha límite de pago.
+
+- Dado un cliente que ha realizado un pago, cuando la transacción se confirma correctamente, entonces el sistema debe enviar una notificación confirmando el pago exitoso.
+
+- Dado un cliente que ha finalizado el pago total del préstamo, cuando el préstamo queda completamente pagado, entonces el sistema debe enviar una notificación de cierre indicando que la deuda ha sido saldada.
+
+## Decisión: Modificar
+## Justificación (Rationale)
+La modificación se fundamenta en los hallazgos de la evaluación de arquitectura (Hito 4):
+
+**1. Hallazgo Arquitectónico — Concern 2 (Confiabilidad) y Trade-off 2 (Garantía de entrega vs. Desacoplamiento):**
+El análisis arquitectónico evidenció que las notificaciones se ejecutan fuera de la transacción principal de la base de datos (usando .catch()) para proteger las operaciones de negocio críticas. Si bien esto cumple con evitar que un error de red o del proveedor de correo revierta un cambio de estado válido (ej. aprobación del préstamo), el diseño actual "ignora silenciosamente" las notificaciones fallidas.
+
+**2. Mitigación de Riesgos:**
+El riesgo identificado indica que un cliente podría avanzar en el flujo sin recibir el correo correspondiente, generando incertidumbre y posible carga al área de soporte. Para abordar completamente el Concern 2, se propuso la necesidad de incorporar una "cola de reintentos" o registrar las notificaciones pendientes para garantizar su entrega eventual. Los criterios de aceptación originales asumían un entorno ideal ("el sistema debe enviar automáticamente") y no contemplaban el manejo de fallos ni la naturaleza asíncrona de la operación impuesta por la arquitectura.
+
+## Versión actualizada (se registra en Issues y aquí)
+**Descripción (sin cambios):**
+Como cliente, quiero recibir notificaciones automáticas por correo electrónico acerca del estado de mi préstamo, para mantenerme informado sobre los avances del proceso y estar al día con los pagos y vencimientos.
+
+**Criterios de aceptación actualizados:**
+
+- Dado un cliente que ha enviado una solicitud de préstamo, cuando la solicitud cambia de estado, entonces el sistema debe gatillar asíncronamente el envío de una notificación informando el nuevo estado del préstamo.
+
+- Dado un cliente con cuotas pendientes, cuando se acerca la fecha de vencimiento, entonces el sistema debe gatillar un recordatorio automático indicando el monto y la fecha límite de pago.
+
+- Dado un cliente que ha realizado un pago, cuando la transacción principal se confirma correctamente en la base de datos, entonces el sistema debe gatillar el envío de una notificación confirmando el pago exitoso.
+
+- Dado un cliente que ha finalizado el pago total del préstamo, cuando el estado del préstamo se actualiza a cerrado, entonces el sistema debe gatillar el envío de una notificación indicando que la deuda ha sido saldada.
+
+- Dado que el sistema intenta enviar cualquier notificación automática, cuando el servicio de correo falla o no responde, entonces la operación principal de negocio (ej. cambio de estado o registro de pago) no debe revertirse, y el sistema debe encolar o registrar la notificación como "pendiente" para ejecutar reintentos posteriores, garantizando la entrega eventual.
+
+## Cambios en artefactos
+
+| Artefacto | Cambio |
+| ---|--- |
+src/controllers/ (controladores de negocio) | Se verifica que los llamados al servicio de notificación mantengan el bloque .catch() para no bloquear la respuesta HTTP ni interrumpir transacciones.
+src/services/notification.service.js | Modificación del servicio para capturar errores de envío y guardar un registro en base de datos en lugar de descartarlos silenciosamente.
+src/models/notification.model.js (Nuevo/Modificado) | Creación o ajuste de la tabla/modelo para soportar estados de notificación (sent, failed, pending) y almacenar el payload del correo.
+Tareas / Issues en GitHub | Se agrega tarea técnica (Spike o Task) para implementar un worker o un cron job básico que procese la cola de notificaciones pendientes/fallidas.
+
+---
+
+
+| Artefacto | Cambio |
+| ---|--- |
+src/controllers/admin.controller.js (o controlador de estados) | Implementación de validación de máquina de estados en el endpoint de actualización (POST /admin/status o equivalente) para rechazar transiciones hacia disbursed si no provienen de signed.
+src/services/disbursement.service.js (o equivalente) | Asegurar que la actualización del estado y el registro del desembolso ocurran dentro de un bloque de transacción (BEGIN/COMMIT).
+src/services/notification.service.js | Asegurar que la llamada a la notificación del depósito esté encapsulada con un .catch() fuera de la transacción principal.
+Criterios de aceptación | Redacción actualizada para incluir explícitamente la validación de la transición de estado y el desacoplamiento de la notificación.
+
+---
+
+# Iteración HU-05 — Desembolso del Préstamo
+## Versión anterior
+**Descripción original:**
+Como Cliente, quiero que el monto de mi préstamo aprobado sea depositado automáticamente en mi cuenta bancaria para disponer de los fondos de forma rápida y sin trámites adicionales.
+
+**Criterios de aceptación originales:**
+
+- Dado un cliente su solicitud de préstamo ha sido aprobada por la institución financiera, cuando se cumplen todas las condiciones, entonces el sistema inicia el proceso de transferencia bancaria al cliente.
+
+- Dado que el desembolso ha sido iniciado, cuando la transferencia se realiza exitosamente, entonces el sistema notifica al cliente (ej. por email o SMS) sobre el depósito de los fondos.
+
+## Decisión: Modificar
+## Justificación (Rationale)
+La modificación se justifica basándose en dos hallazgos críticos de la evaluación de arquitectura (Hito 4):
+
+**1. Hallazgo Arquitectónico — Concern 2 (Confiabilidad y transiciones de estado):**
+El criterio de aceptación original indica vagamente "cuando se cumplen todas las condiciones". El análisis ATAM reveló que el sistema actual posee una vulnerabilidad en la confiabilidad del flujo: el endpoint que actualiza los estados (POST /admin/status) no valida que la transición sea legal, permitiendo saltos inconsistentes. El flujo estricto definido es submitted → approved → signed → disbursed → closed. Por lo tanto, el desembolso no puede ejecutarse solo porque está "aprobado", sino que debe validar algorítmicamente que la solicitud se encuentra en el estado inmediatamente anterior válido (ej. signed o firmado).
+
+**2. Hallazgo Arquitectónico — Trade-off 2 (Notificaciones desacopladas):**
+Al igual que en otras etapas del flujo, el envío de la notificación (email o SMS) de que los fondos fueron depositados no debe comprometer la transacción principal de la base de datos. Si el proveedor de SMS/Email falla, el sistema no debe revertir el cambio de estado a disbursed ni la confirmación de la transferencia.
+
+## Versión actualizada (se registra en Issues y aquí)
+**Descripción (sin cambios):**
+Como Cliente, quiero que el monto de mi préstamo aprobado sea depositado automáticamente en mi cuenta bancaria para disponer de los fondos de forma rápida y sin trámites adicionales.
+
+**Criterios de aceptación actualizados:**
+
+- Dado un cliente cuya solicitud de préstamo se encuentra lista para desembolso, cuando el sistema intenta iniciar el proceso de transferencia, entonces debe validar la transición de estado, asegurando que la solicitud provenga estrictamente del estado anterior requerido (ej. signed) y rechazando la operación si el estado actual es inválido.
+
+- Dado que la validación de estado es exitosa, cuando se realiza la confirmación de la transferencia bancaria, entonces el sistema debe actualizar el estado de la solicitud a disbursed dentro de una transacción atómica en la base de datos para garantizar la consistencia.
+
+- Dado que el sistema ha registrado el desembolso exitosamente, cuando actualiza el estado a disbursed, entonces debe gatillar la notificación al cliente (email o SMS) de forma asíncrona, asegurando que un fallo en el servicio de mensajería no revierta la operación principal de desembolso.
