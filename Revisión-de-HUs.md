@@ -113,22 +113,23 @@ Como Cliente solicitante de un préstamo quiero subir una imagen de mi cédula d
 ---
 
 # Iteración HU-06 — Notificaciones Automáticas del Proceso de Préstamo
+
 ## Versión anterior
+
 **Descripción original**
 Como cliente, quiero recibir notificaciones automáticas por correo electrónico acerca del estado de mi préstamo, para mantenerme informado sobre los avances del proceso y estar al día con los pagos y vencimientos.
 
 **Criterios de aceptación originales:**
 
 - Dado un cliente que ha enviado una solicitud de préstamo, cuando la solicitud cambia de estado (por ejemplo: “en evaluación”, “aprobada” o “rechazada”), entonces el sistema debe enviar automáticamente una notificación informando el nuevo estado del préstamo.
-
 - Dado un cliente con cuotas pendientes, cuando se acerca la fecha de vencimiento (por ejemplo, 1 semana antes), entonces el sistema debe enviar un recordatorio automático indicando el monto y la fecha límite de pago.
-
 - Dado un cliente que ha realizado un pago, cuando la transacción se confirma correctamente, entonces el sistema debe enviar una notificación confirmando el pago exitoso.
-
 - Dado un cliente que ha finalizado el pago total del préstamo, cuando el préstamo queda completamente pagado, entonces el sistema debe enviar una notificación de cierre indicando que la deuda ha sido saldada.
 
 ## Decisión: Modificar
+
 ## Justificación (Rationale)
+
 La modificación se fundamenta en los hallazgos de la evaluación de arquitectura (Hito 4):
 
 **1. Hallazgo Arquitectónico — Concern 2 (Confiabilidad) y Trade-off 2 (Garantía de entrega vs. Desacoplamiento):**
@@ -138,6 +139,7 @@ El análisis arquitectónico evidenció que las notificaciones se ejecutan fuera
 El riesgo identificado indica que un cliente podría avanzar en el flujo sin recibir el correo correspondiente, generando incertidumbre y posible carga al área de soporte. Para abordar completamente el Concern 2, se propuso la necesidad de incorporar una "cola de reintentos" o registrar las notificaciones pendientes para garantizar su entrega eventual. Los criterios de aceptación originales asumían un entorno ideal ("el sistema debe enviar automáticamente") y no contemplaban el manejo de fallos ni la naturaleza asíncrona de la operación impuesta por la arquitectura.
 
 ## Versión actualizada (se registra en Issues y aquí)
+
 **Descripción (sin cambios):**
 Como cliente, quiero recibir notificaciones automáticas por correo electrónico acerca del estado de mi préstamo, para mantenerme informado sobre los avances del proceso y estar al día con los pagos y vencimientos.
 
@@ -175,18 +177,21 @@ Criterios de aceptación | Redacción actualizada para incluir explícitamente l
 ---
 
 # Iteración HU-05 — Desembolso del Préstamo
+
 ## Versión anterior
+
 **Descripción original:**
 Como Cliente, quiero que el monto de mi préstamo aprobado sea depositado automáticamente en mi cuenta bancaria para disponer de los fondos de forma rápida y sin trámites adicionales.
 
 **Criterios de aceptación originales:**
 
 - Dado un cliente su solicitud de préstamo ha sido aprobada por la institución financiera, cuando se cumplen todas las condiciones, entonces el sistema inicia el proceso de transferencia bancaria al cliente.
-
 - Dado que el desembolso ha sido iniciado, cuando la transferencia se realiza exitosamente, entonces el sistema notifica al cliente (ej. por email o SMS) sobre el depósito de los fondos.
 
 ## Decisión: Modificar
+
 ## Justificación (Rationale)
+
 La modificación se justifica basándose en dos hallazgos críticos de la evaluación de arquitectura (Hito 4):
 
 **1. Hallazgo Arquitectónico — Concern 2 (Confiabilidad y transiciones de estado):**
@@ -196,6 +201,7 @@ El criterio de aceptación original indica vagamente "cuando se cumplen todas la
 Al igual que en otras etapas del flujo, el envío de la notificación (email o SMS) de que los fondos fueron depositados no debe comprometer la transacción principal de la base de datos. Si el proveedor de SMS/Email falla, el sistema no debe revertir el cambio de estado a disbursed ni la confirmación de la transferencia.
 
 ## Versión actualizada (se registra en Issues y aquí)
+
 **Descripción (sin cambios):**
 Como Cliente, quiero que el monto de mi préstamo aprobado sea depositado automáticamente en mi cuenta bancaria para disponer de los fondos de forma rápida y sin trámites adicionales.
 
@@ -207,30 +213,40 @@ Como Cliente, quiero que el monto de mi préstamo aprobado sea depositado autom�
 
 - Dado que el sistema ha registrado el desembolso exitosamente, cuando actualiza el estado a disbursed, entonces debe gatillar la notificación al cliente (email o SMS) de forma asíncrona, asegurando que un fallo en el servicio de mensajería no revierta la operación principal de desembolso.
 
+---
+
 # Iteración HU-04 — Pago de Cuotas
 
-#### Versión Anterior
-* **Descripción original:** Como cliente, quiero pagar las cuotas de mi préstamo a través del portal de pagos habilitado, para mantenerme al día y evitar deudas pendientes.
-* **Criterios de aceptación originales:**
+## Versión Anterior
+
+**Descripción original:** 
+Como cliente, quiero pagar las cuotas de mi préstamo a través del portal de pagos habilitado, para mantenerme al día y evitar deudas pendientes.
+
+**Criterios de aceptación originales:**
   - Dado un cliente que desea pagar su cuota, cuando ingresa al portal de pago y selecciona la cuota pendiente, entonces el sistema procesa la transacción y confirma el pago exitoso con un comprobante electrónico.
   - Dado un cliente que intenta realizar un pago, cuando la transacción es rechazada (por fondos insuficientes o error en el medio de pago), entonces el sistema notifica al cliente el motivo de rechazo y mantiene la cuota como pendiente.
   - Dado un cliente que completó un pago exitoso, cuando se finaliza la transacción, entonces el sistema actualiza automáticamente el estado de la cuota en su historial de pagos.
 
-#### Decisión: **Modificar**
+## Decisión: Modificar
 
+## Justificación (Rationale)
 
-#### Justificación (Rationale)
 La revisión del código real implementado y de las pruebas unitarias expuso brechas severas respecto de los atributos de calidad definidos:
+
 1. **Fragilidad y Acoplamiento en Pruebas Automatizadas (Hito 3):** Al analizar `tests/test_pay_installment.py`, se evidenció que los tests dependen de IDs de registros estáticos "quemados" en el código (`cls.valid_installment_id = 12`, `cls.already_paid_id = 8`). Si la base de datos se limpia o se ejecuta en entornos de integración continua, las pruebas fallan. Esto demuestra que los criterios de aceptación no especificaban la creación o resolución dinámica de cuotas.
+
 2. **Defecto de Atomicidad Crítico en el Controlador (Hito 4):** El método `payInstallment` en `src/controllers/applicant.controller.js` realiza múltiples mutaciones secuenciales en la base de datos: invoca `InstallmentModel.markPaid`, cuenta las cuotas restantes con `countPending`, y si llega a 0, muta el estado general del solicitante a `'closed'`. Sin embargo, **no utiliza un bloque de transacción SQL (`BEGIN/COMMIT`)**. Si la base de datos falla a mitad de la ejecución, el cliente quedará con su última cuota pagada pero con el crédito abierto eternamente.
 
-#### Versión Actualizada
-* **Descripción (sin cambios):** Como cliente, quiero pagar las cuotas de mi préstamo a través del portal de pagos habilitado, para mantenerme al día y evitar deudas pendientes.
-* **Criterios de aceptación actualizados:**
-  - **CA1:** Dado un cliente que solicita efectuar el pago de una cuota (`POST /pay-installment`), cuando el sistema recibe la transacción, entonces debe validar dinámicamente que el identificador existe en PostgreSQL y rechazar con un error HTTP 400 si el estado de la cuota ya figura como `'paid'`.
-  - **CA2:** Dado que un cliente realiza el pago exitoso de su cuota, cuando el sistema procesa la actualización, entonces debe marcar la cuota como pagada y validar las cuotas remanentes del solicitante de forma unificada **bajo una transacción atómica exclusiva (`BEGIN / COMMIT / ROLLBACK`)**, revirtiendo cualquier cambio parcial si ocurre una desconexión.
-  - **CA3:** Dado que un cliente paga la última cuota pendiente asociada a su crédito, cuando la cuenta de cuotas pendientes llega a cero dentro de la transacción, entonces el sistema debe actualizar de forma automática el estado global del solicitante a `'closed'`.
-  - **CA4:** Dado que el sistema guardó el pago y actualizó los estados de forma exitosa en la base de datos, cuando se emite el comprobante electrónico, entonces el sistema debe delegar el llamado asíncronamente con un aislamiento `.catch()`, previniendo que un fallo en el servicio de notificaciones altere el flujo financiero.
+## Versión Actualizada
+**Descripción (sin cambios):** 
+Como cliente, quiero pagar las cuotas de mi préstamo a través del portal de pagos habilitado, para mantenerme al día y evitar deudas pendientes.
+
+**Criterios de aceptación actualizados:**
+
+- Dado un cliente que solicita efectuar el pago de una cuota (`POST /pay-installment`), cuando el sistema recibe la transacción, entonces debe validar dinámicamente que el identificador existe en PostgreSQL y rechazar con un error HTTP 400 si el estado de la cuota ya figura como `'paid'`.
+- Dado que un cliente realiza el pago exitoso de su cuota, cuando el sistema procesa la actualización, entonces debe marcar la cuota como pagada y validar las cuotas remanentes del solicitante de forma unificada **bajo una transacción atómica exclusiva (`BEGIN / COMMIT / ROLLBACK`)**, revirtiendo cualquier cambio parcial si ocurre una desconexión.
+- Dado que un cliente paga la última cuota pendiente asociada a su crédito, cuando la cuenta de cuotas pendientes llega a cero dentro de la transacción, entonces el sistema debe actualizar de forma automática el estado global del solicitante a `'closed'`.
+- Dado que el sistema guardó el pago y actualizó los estados de forma exitosa en la base de datos, cuando se emite el comprobante electrónico, entonces el sistema debe delegar el llamado asíncronamente con un aislamiento `.catch()`, previniendo que un fallo en el servicio de notificaciones altere el flujo financiero.
 
 #### Cambios en Artefactos
 | Artefacto | Cambio |
@@ -238,33 +254,43 @@ La revisión del código real implementado y de las pruebas unitarias expuso bre
 | `src/controllers/applicant.controller.js` | Reestructuración completa del método `payInstallment` para incorporar un cliente de conexión dedicada desde el pool que ejecute `BEGIN`, `COMMIT` y `ROLLBACK` ante fallos de integridad. |
 | `tests/test_pay_installment.py` | Refactorización de la suite de pruebas unitarias en Python, sustituyendo las variables estáticas por inyecciones dinámicas de datos para garantizar la repetibilidad del test en ambientes limpios. |
 
-
-
 ---
 
 # Iteración HU-03 — Firma Digital del Contrato
 
-#### Versión Anterior
-* **Descripción original:** Como Cliente, quiero firmar digitalmente el contrato de préstamo y el pagaré mediante firma digital avanzada, para formalizar el otorgamiento del préstamo de manera segura y con validez legal.
-* **Criterios de Aceptación originales:**
-  - Dado un Cliente que se autenticó con biometría facial o clave única, cuando accede al contrato y al pagaré, entonces el sistema le permite iniciar el proceso de firma digital avanzada.
-  - Dado un Cliente en proceso de firma digital, cuando completa exitosamente la firma mediante el proveedor certificado, entonces el sistema confirma que los documentos fueron firmados correctamente con un mensaje de éxito.
-  - Dado un Cliente que firmó sus documentos, cuando finaliza el proceso, entonces los documentos quedan almacenados en la carpeta digital de la institución y se envían al correo del cliente con un enlace para su descarga.
+## Versión Anterior
 
-#### Decisión : **Modificar**
+**Descripción original:** 
+Como Cliente, quiero firmar digitalmente el contrato de préstamo y el pagaré mediante firma digital avanzada, para formalizar el otorgamiento del préstamo de manera segura y con validez legal.
 
-#### Justificación (Rationale)
+**Criterios de Aceptación originales:**
+- Dado un Cliente que se autenticó con biometría facial o clave única, cuando accede al contrato y al pagaré, entonces el sistema le permite iniciar el proceso de firma digital avanzada.
+- Dado un Cliente en proceso de firma digital, cuando completa exitosamente la firma mediante el proveedor certificado, entonces el sistema confirma que los documentos fueron firmados correctamente con un mensaje de éxito.
+- Dado un Cliente que firmó sus documentos, cuando finaliza el proceso, entonces los documentos quedan almacenados en la carpeta digital de la institución y se envían al correo del cliente con un enlace para su descarga.
+
+## Decisión : Modificar
+
+## Justificación (Rationale)
+
 1. **Brecha entre los Criterios Originales y la Implementación Real (MVP):** Los criterios de aceptación iniciales exigían integraciones de alta complejidad legal y biométrica (biometría facial, clave única, almacenamiento físico de archivos PDF certificados). Sin embargo, el código del controlador real en `src/controllers/applicant.controller.js` revela que el sistema se encuentra en etapa de Producto Mínimo Viable (MVP), donde la firma digital se simula a nivel lógico a través de un cambio de estado en la columna de control (`ApplicantModel.updateStatus(applicantId, 'signed')`). Los criterios deben sincerar esta restricción técnica.
+
 2. **Formalización de la Máquina de Estados de Negocio:** El código implementado cuenta con una excelente validación arquitectónica: `if (!applicant || applicant.status !== 'approved') return res.status(400)`. Esta regla de negocio crítica que impide que un cliente firme un crédito rechazado o inexistente debe ser plasmada de manera oficial en los criterios de aceptación para mantener la trazabilidad de los requerimientos.
 
-#### Versión Actualizada
-* **Descripción (sin cambios):** Como Cliente, quiero firmar digitalmente el contrato de préstamo y el pagaré mediante firma digital avanzada, para formalizar el otorgamiento del préstamo de manera segura y con validez legal.
-* **Criterios de aceptación actualizados:**
-  - **CA1:** Dado un cliente que solicita iniciar el proceso de firma digital (`POST /sign`), cuando el sistema procesa la petición, entonces debe validar de forma estricta en la base de datos que la solicitud se encuentra en estado `'approved'`, bloqueando la operación con un código de error 400 si el crédito está en cualquier otro estado.
-  - **CA2:** Dado que los servicios externos de firmas notariales avanzadas y biometría no están acoplados en esta fase de desarrollo (MVP), cuando el cliente confirma la aceptación del contrato en el portal, entonces el sistema simulará la formalización legal actualizando atómicamente el estado del solicitante a `'signed'`.
-  - **CA3:** Dado que la firma lógica se registra correctamente en PostgreSQL, cuando el sistema dispara la notificación de confirmación, entonces debe invocar al servicio de mensajería de forma asíncrona mediante un manejador `.catch()`, asegurando que la validez del estado firmado no dependa de la disponibilidad del servidor de correos.
+## Versión Actualizada
 
-#### Cambios en Artefactos
+**Descripción (sin cambios):** 
+Como Cliente, quiero firmar digitalmente el contrato de préstamo y el pagaré mediante firma digital avanzada, para formalizar el otorgamiento del préstamo de manera segura y con validez legal.
+
+**Criterios de aceptación actualizados:**
+
+- Dado un cliente que solicita iniciar el proceso de firma digital (`POST /sign`), cuando el sistema procesa la petición, entonces debe validar de forma estricta en la base de datos que la solicitud se encuentra en estado `'approved'`, bloqueando la operación con un código de error 400 si el crédito está en cualquier otro estado.
+
+- Dado que los servicios externos de firmas notariales avanzadas y biometría no están acoplados en esta fase de desarrollo (MVP), cuando el cliente confirma la aceptación del contrato en el portal, entonces el sistema simulará la formalización legal actualizando atómicamente el estado del solicitante a `'signed'`.
+
+- Dado que la firma lógica se registra correctamente en PostgreSQL, cuando el sistema dispara la notificación de confirmación, entonces debe invocar al servicio de mensajería de forma asíncrona mediante un manejador `.catch()`, asegurando que la validez del estado firmado no dependa de la disponibilidad del servidor de correos.
+
+## Cambios en Artefactos
+
 | Artefacto | Cambio |
 | :--- | :--- |
 | `src/controllers/applicant.controller.js` | Sin modificaciones funcionales en código, ya que la validación de estado preexistente se alinea con la arquitectura, pero se actualiza su documentación interna y mapeo de requerimientos. |
