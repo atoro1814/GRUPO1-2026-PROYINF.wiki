@@ -85,15 +85,10 @@ El análisis de arquitectura del Hito 4 identificó que el mock de HU-07 devuelv
 Como Cliente solicitante de un préstamo quiero subir una imagen de mi cédula de identidad (anverso y reverso) para que la aplicación complete mis datos personales automáticamente para agilizar el proceso de solicitud, reducir errores de digitación y evitar el ingreso manual de información.
 
 **Criterios de aceptación actualizados:**
-
 - Dado que el cliente se encuentra en el paso de identificación, cuando sube las imágenes de su cédula (anverso y reverso), entonces el sistema debe ejecutar el proceso de reconocimiento óptico de caracteres automáticamente y devolver los campos extraídos con su nivel de confianza individual (valor entre 0.0 y 1.0).
-
 - Dado que el proceso de extracción ha finalizado, cuando se detectan el Nombre, RUT y Dirección, entonces estos campos deben aparecer precargados en el formulario de la solicitud.
-
 - Dado que un campo extraído tiene una confianza menor a **0.75**, entonces ese campo debe marcarse visualmente para que el usuario sea notificado de que debe revisarlo antes de continuar. Este umbral es consistente con el definido para HU-10.
-
 - Dado que el cliente desea corregir un campo mal identificado, cuando edita el valor manualmente, entonces el sistema debe priorizar el valor ingresado por el usuario sobre el dato extraído por el OCR.
-
 - Dado que el servicio OCR externo no está integrado en la etapa actual de desarrollo, cuando el sistema procesa las imágenes de la cédula, entonces devuelve datos simulados con un retardo de 2 segundos, donde el campo de dirección tiene deliberadamente confianza baja (0.65) para permitir validar el comportamiento de marcado visual en el frontend.
 
 ## Cambios en artefactos
