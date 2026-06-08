@@ -3,9 +3,11 @@
 ## Versión anterior
 
 **Descripción original:**
+
 Como Cliente solicitante de un préstamo quiero subir mis últimas 3 liquidaciones de sueldo para que la aplicación extraiga y cargue mi ingreso neto promedio automáticamente para simplificar la acreditación de ingresos y agilizar la evaluación de mi capacidad de pago por parte del banco.
 
 **Criterios de aceptación originales:**
+
 - Dado que el cliente carga los archivos de sus últimas 3 liquidaciones, cuando el sistema procesa los documentos, entonces debe identificar y extraer el monto de "ingreso neto" o "alcance líquido" de cada uno, con la posibilidad de editar si un dato fue mal identificado.
 - Dado que se han obtenido los montos individuales, cuando se genera el resumen financiero de la solicitud, entonces el sistema debe mostrar el promedio calculado de los ingresos de forma automatizada.
 
@@ -32,9 +34,11 @@ El análisis de arquitectura identificó que la persistencia condicional introdu
 ## Versión actualizada (se registra en Issues y aquí)
 
 **Descripción (sin cambios):**
+
 Como Cliente solicitante de un préstamo quiero subir mis últimas 3 liquidaciones de sueldo para que la aplicación extraiga y cargue mi ingreso neto promedio automáticamente para simplificar la acreditación de ingresos y agilizar la evaluación de mi capacidad de pago por parte del banco.
 
 **Criterios de aceptación actualizados:**
+
 - Dado que el cliente carga entre 1 y 3 archivos de liquidaciones de sueldo, cuando el sistema procesa los documentos, entonces debe extraer el monto de ingreso neto de cada uno e incluir un nivel de confianza por campo (valor entre 0.0 y 1.0).
 - Dado que el sistema ha procesado los documentos, cuando algún monto extraído tiene una confianza menor a 0.75, entonces ese campo debe marcarse con `needs_review: true` para que el frontend lo destaque visualmente y el cliente sea notificado de que debe revisarlo.
 - Dado que el cliente detecta un monto extraído incorrectamente, cuando lo corrige manualmente, entonces el sistema debe actualizar ese registro marcándolo como corregido manualmente (`manually_corrected: true`) y recalcular el promedio de forma automática.
@@ -60,9 +64,11 @@ Como Cliente solicitante de un préstamo quiero subir mis últimas 3 liquidacion
 ## Versión anterior
 
 **Descripción original:**
+
 Como Cliente solicitante de un préstamo quiero subir una imagen de mi cédula de identidad (anverso y reverso) para que la aplicación complete mis datos personales automáticamente para agilizar el proceso de solicitud, reducir errores de digitación y evitar el ingreso manual de información.
 
 **Criterios de aceptación originales:**
+
 - Dado que el cliente se encuentra en el paso de identificación, cuando sube las imágenes de su cédula (anverso y reverso), entonces el sistema debe ejecutar el proceso de reconocimiento óptico de caracteres automáticamente.
 - Dado que el proceso de extracción ha finalizado, cuando se detectan con éxito el Nombre, RUT y Dirección, entonces estos campos deben aparecer precargados en el formulario de la solicitud.
 - Dado que un campo no fue bien identificado, cuando se suben los archivos de datos personales, entonces esos campos deben ser marcados visualmente para que el usuario sea notificado de este problema.
@@ -82,9 +88,11 @@ El análisis de arquitectura del Hito 4 identificó que el mock de HU-07 devuelv
 ## Versión actualizada (se registra en Issues y aquí)
 
 **Descripción (sin cambios):**
+
 Como Cliente solicitante de un préstamo quiero subir una imagen de mi cédula de identidad (anverso y reverso) para que la aplicación complete mis datos personales automáticamente para agilizar el proceso de solicitud, reducir errores de digitación y evitar el ingreso manual de información.
 
 **Criterios de aceptación actualizados:**
+
 - Dado que el cliente se encuentra en el paso de identificación, cuando sube las imágenes de su cédula (anverso y reverso), entonces el sistema debe ejecutar el proceso de reconocimiento óptico de caracteres automáticamente y devolver los campos extraídos con su nivel de confianza individual (valor entre 0.0 y 1.0).
 - Dado que el proceso de extracción ha finalizado, cuando se detectan el Nombre, RUT y Dirección, entonces estos campos deben aparecer precargados en el formulario de la solicitud.
 - Dado que un campo extraído tiene una confianza menor a **0.75**, entonces ese campo debe marcarse visualmente para que el usuario sea notificado de que debe revisarlo antes de continuar. Este umbral es consistente con el definido para HU-10.
@@ -106,6 +114,7 @@ Como Cliente solicitante de un préstamo quiero subir una imagen de mi cédula d
 ## Versión anterior
 
 **Descripción original**
+
 Como cliente, quiero recibir notificaciones automáticas por correo electrónico acerca del estado de mi préstamo, para mantenerme informado sobre los avances del proceso y estar al día con los pagos y vencimientos.
 
 **Criterios de aceptación originales:**
@@ -130,18 +139,15 @@ El riesgo identificado indica que un cliente podría avanzar en el flujo sin rec
 ## Versión actualizada (se registra en Issues y aquí)
 
 **Descripción (sin cambios):**
+
 Como cliente, quiero recibir notificaciones automáticas por correo electrónico acerca del estado de mi préstamo, para mantenerme informado sobre los avances del proceso y estar al día con los pagos y vencimientos.
 
 **Criterios de aceptación actualizados:**
 
 - Dado un cliente que ha enviado una solicitud de préstamo, cuando la solicitud cambia de estado, entonces el sistema debe gatillar asíncronamente el envío de una notificación informando el nuevo estado del préstamo.
-
 - Dado un cliente con cuotas pendientes, cuando se acerca la fecha de vencimiento, entonces el sistema debe gatillar un recordatorio automático indicando el monto y la fecha límite de pago.
-
 - Dado un cliente que ha realizado un pago, cuando la transacción principal se confirma correctamente en la base de datos, entonces el sistema debe gatillar el envío de una notificación confirmando el pago exitoso.
-
 - Dado un cliente que ha finalizado el pago total del préstamo, cuando el estado del préstamo se actualiza a cerrado, entonces el sistema debe gatillar el envío de una notificación indicando que la deuda ha sido saldada.
-
 - Dado que el sistema intenta enviar cualquier notificación automática, cuando el servicio de correo falla o no responde, entonces la operación principal de negocio (ej. cambio de estado o registro de pago) no debe revertirse, y el sistema debe encolar o registrar la notificación como "pendiente" para ejecutar reintentos posteriores, garantizando la entrega eventual.
 
 ## Cambios en artefactos
@@ -152,12 +158,6 @@ src/controllers/ (controladores de negocio) | Se verifica que los llamados al se
 src/services/notification.service.js | Modificación del servicio para capturar errores de envío y guardar un registro en base de datos en lugar de descartarlos silenciosamente.
 src/models/notification.model.js (Nuevo/Modificado) | Creación o ajuste de la tabla/modelo para soportar estados de notificación (sent, failed, pending) y almacenar el payload del correo.
 Tareas / Issues en GitHub | Se agrega tarea técnica (Spike o Task) para implementar un worker o un cron job básico que procese la cola de notificaciones pendientes/fallidas.
-
----
-
-
-| Artefacto | Cambio |
-| ---|--- |
 src/controllers/admin.controller.js (o controlador de estados) | Implementación de validación de máquina de estados en el endpoint de actualización (POST /admin/status o equivalente) para rechazar transiciones hacia disbursed si no provienen de signed.
 src/services/disbursement.service.js (o equivalente) | Asegurar que la actualización del estado y el registro del desembolso ocurran dentro de un bloque de transacción (BEGIN/COMMIT).
 src/services/notification.service.js | Asegurar que la llamada a la notificación del depósito esté encapsulada con un .catch() fuera de la transacción principal.
@@ -170,6 +170,7 @@ Criterios de aceptación | Redacción actualizada para incluir explícitamente l
 ## Versión anterior
 
 **Descripción original:**
+
 Como Cliente, quiero que el monto de mi préstamo aprobado sea depositado automáticamente en mi cuenta bancaria para disponer de los fondos de forma rápida y sin trámites adicionales.
 
 **Criterios de aceptación originales:**
@@ -192,14 +193,13 @@ Al igual que en otras etapas del flujo, el envío de la notificación (email o S
 ## Versión actualizada (se registra en Issues y aquí)
 
 **Descripción (sin cambios):**
+
 Como Cliente, quiero que el monto de mi préstamo aprobado sea depositado automáticamente en mi cuenta bancaria para disponer de los fondos de forma rápida y sin trámites adicionales.
 
 **Criterios de aceptación actualizados:**
 
 - Dado un cliente cuya solicitud de préstamo se encuentra lista para desembolso, cuando el sistema intenta iniciar el proceso de transferencia, entonces debe validar la transición de estado, asegurando que la solicitud provenga estrictamente del estado anterior requerido (ej. signed) y rechazando la operación si el estado actual es inválido.
-
 - Dado que la validación de estado es exitosa, cuando se realiza la confirmación de la transferencia bancaria, entonces el sistema debe actualizar el estado de la solicitud a disbursed dentro de una transacción atómica en la base de datos para garantizar la consistencia.
-
 - Dado que el sistema ha registrado el desembolso exitosamente, cuando actualiza el estado a disbursed, entonces debe gatillar la notificación al cliente (email o SMS) de forma asíncrona, asegurando que un fallo en el servicio de mensajería no revierta la operación principal de desembolso.
 
 ---
@@ -209,12 +209,14 @@ Como Cliente, quiero que el monto de mi préstamo aprobado sea depositado autom�
 ## Versión Anterior
 
 **Descripción original:** 
+
 Como cliente, quiero pagar las cuotas de mi préstamo a través del portal de pagos habilitado, para mantenerme al día y evitar deudas pendientes.
 
 **Criterios de aceptación originales:**
-  - Dado un cliente que desea pagar su cuota, cuando ingresa al portal de pago y selecciona la cuota pendiente, entonces el sistema procesa la transacción y confirma el pago exitoso con un comprobante electrónico.
-  - Dado un cliente que intenta realizar un pago, cuando la transacción es rechazada (por fondos insuficientes o error en el medio de pago), entonces el sistema notifica al cliente el motivo de rechazo y mantiene la cuota como pendiente.
-  - Dado un cliente que completó un pago exitoso, cuando se finaliza la transacción, entonces el sistema actualiza automáticamente el estado de la cuota en su historial de pagos.
+
+- Dado un cliente que desea pagar su cuota, cuando ingresa al portal de pago y selecciona la cuota pendiente, entonces el sistema procesa la transacción y confirma el pago exitoso con un comprobante electrónico.
+- Dado un cliente que intenta realizar un pago, cuando la transacción es rechazada (por fondos insuficientes o error en el medio de pago), entonces el sistema notifica al cliente el motivo de rechazo y mantiene la cuota como pendiente.
+- Dado un cliente que completó un pago exitoso, cuando se finaliza la transacción, entonces el sistema actualiza automáticamente el estado de la cuota en su historial de pagos.
 
 ## Decisión: Modificar
 
@@ -227,7 +229,9 @@ La revisión del código real implementado y de las pruebas unitarias expuso bre
 2. **Defecto de Atomicidad Crítico en el Controlador (Hito 4):** El método `payInstallment` en `src/controllers/applicant.controller.js` realiza múltiples mutaciones secuenciales en la base de datos: invoca `InstallmentModel.markPaid`, cuenta las cuotas restantes con `countPending`, y si llega a 0, muta el estado general del solicitante a `'closed'`. Sin embargo, **no utiliza un bloque de transacción SQL (`BEGIN/COMMIT`)**. Si la base de datos falla a mitad de la ejecución, el cliente quedará con su última cuota pagada pero con el crédito abierto eternamente.
 
 ## Versión Actualizada
+
 **Descripción (sin cambios):** 
+
 Como cliente, quiero pagar las cuotas de mi préstamo a través del portal de pagos habilitado, para mantenerme al día y evitar deudas pendientes.
 
 **Criterios de aceptación actualizados:**
@@ -250,9 +254,11 @@ Como cliente, quiero pagar las cuotas de mi préstamo a través del portal de pa
 ## Versión Anterior
 
 **Descripción original:** 
+
 Como Cliente, quiero firmar digitalmente el contrato de préstamo y el pagaré mediante firma digital avanzada, para formalizar el otorgamiento del préstamo de manera segura y con validez legal.
 
 **Criterios de Aceptación originales:**
+
 - Dado un Cliente que se autenticó con biometría facial o clave única, cuando accede al contrato y al pagaré, entonces el sistema le permite iniciar el proceso de firma digital avanzada.
 - Dado un Cliente en proceso de firma digital, cuando completa exitosamente la firma mediante el proveedor certificado, entonces el sistema confirma que los documentos fueron firmados correctamente con un mensaje de éxito.
 - Dado un Cliente que firmó sus documentos, cuando finaliza el proceso, entonces los documentos quedan almacenados en la carpeta digital de la institución y se envían al correo del cliente con un enlace para su descarga.
@@ -268,14 +274,13 @@ Como Cliente, quiero firmar digitalmente el contrato de préstamo y el pagaré m
 ## Versión Actualizada
 
 **Descripción (sin cambios):** 
+
 Como Cliente, quiero firmar digitalmente el contrato de préstamo y el pagaré mediante firma digital avanzada, para formalizar el otorgamiento del préstamo de manera segura y con validez legal.
 
 **Criterios de aceptación actualizados:**
 
 - Dado un cliente que solicita iniciar el proceso de firma digital (`POST /sign`), cuando el sistema procesa la petición, entonces debe validar de forma estricta en la base de datos que la solicitud se encuentra en estado `'approved'`, bloqueando la operación con un código de error 400 si el crédito está en cualquier otro estado.
-
 - Dado que los servicios externos de firmas notariales avanzadas y biometría no están acoplados en esta fase de desarrollo (MVP), cuando el cliente confirma la aceptación del contrato en el portal, entonces el sistema simulará la formalización legal actualizando atómicamente el estado del solicitante a `'signed'`.
-
 - Dado que la firma lógica se registra correctamente en PostgreSQL, cuando el sistema dispara la notificación de confirmación, entonces debe invocar al servicio de mensajería de forma asíncrona mediante un manejador `.catch()`, asegurando que la validez del estado firmado no dependa de la disponibilidad del servidor de correos.
 
 ## Cambios en Artefactos
@@ -285,11 +290,14 @@ Como Cliente, quiero firmar digitalmente el contrato de préstamo y el pagaré m
 | `src/controllers/applicant.controller.js` | Sin modificaciones funcionales en código, ya que la validación de estado preexistente se alinea con la arquitectura, pero se actualiza su documentación interna y mapeo de requerimientos. |
 | Criterios de aceptación | Redacción corregida por completo para sincerar el alcance del MVP, formalizar la restricción de estados previos (`'approved'`) y reflejar el desacoplamiento de notificaciones. |
 
+---
+
 # Iteración HU-02 — Completar Solicitud de Préstamo
 
 ## Versión anterior
 
 **Descripción original:**
+
 Como Cliente, quiero ingresar mis antecedentes personales y adjuntar la documentación requerida, para poder completar correctamente la solicitud de préstamo.
 
 **Criterios de aceptación originales:**
@@ -313,6 +321,7 @@ El análisis ATAM identificó dos hallazgos relevantes para HU-02. Primero, el e
 ## Versión actualizada (se registra en Issues y aquí)
 
 **Descripción (sin cambios):**
+
 Como Cliente, quiero ingresar mis antecedentes personales y adjuntar la documentación requerida, para poder completar correctamente la solicitud de préstamo.
 
 **Criterios de aceptación actualizados:**
@@ -332,12 +341,14 @@ Como Cliente, quiero ingresar mis antecedentes personales y adjuntar la document
 | Criterios de aceptación | Actualizados: enumeración explícita de campos obligatorios; especificación de la única regla de admisibilidad activa en MVP (RUT único); agregado criterio de atomicidad transaccional; documentada la limitación de seguridad por ausencia de autenticación de identidad con referencia al Trade-off 1 del ATAM. |
 | Documentación de Servicios (wiki) | La sección "2. Envío de Solicitud de Préstamo (HU-02)" ya documenta correctamente el endpoint; sin cambios requeridos. |
 
+---
 
 # Iteración HU-01 — Simulación de Préstamo
 
 ## Versión anterior
 
 **Descripción original:**
+
 Como Cliente, quiero simular distintos escenarios y condiciones de un préstamo para conocer sus características y elegir la opción que mejor se adapte a mis necesidades.
 
 **Criterios de aceptación originales:**
@@ -362,6 +373,7 @@ El Hito 3 produjo casos de prueba únicamente para endpoints backend (`/apply`, 
 ## Versión actualizada (se registra en Issues y aquí)
 
 **Descripción (sin cambios):**
+
 Como Cliente, quiero simular distintos escenarios y condiciones de un préstamo para conocer sus características y elegir la opción que mejor se adapte a mis necesidades.
 
 **Criterios de aceptación actualizados:**
