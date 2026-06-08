@@ -224,9 +224,9 @@ Como cliente, quiero pagar las cuotas de mi préstamo a través del portal de pa
 
 La revisión del código real implementado y de las pruebas unitarias expuso brechas severas respecto de los atributos de calidad definidos:
 
-1. **Fragilidad y Acoplamiento en Pruebas Automatizadas (Hito 3):** Al analizar `tests/test_pay_installment.py`, se evidenció que los tests dependen de IDs de registros estáticos "quemados" en el código (`cls.valid_installment_id = 12`, `cls.already_paid_id = 8`). Si la base de datos se limpia o se ejecuta en entornos de integración continua, las pruebas fallan. Esto demuestra que los criterios de aceptación no especificaban la creación o resolución dinámica de cuotas.
+**1. Fragilidad y Acoplamiento en Pruebas Automatizadas (Hito 3):** Al analizar `tests/test_pay_installment.py`, se evidenció que los tests dependen de IDs de registros estáticos "quemados" en el código (`cls.valid_installment_id = 12`, `cls.already_paid_id = 8`). Si la base de datos se limpia o se ejecuta en entornos de integración continua, las pruebas fallan. Esto demuestra que los criterios de aceptación no especificaban la creación o resolución dinámica de cuotas.
 
-2. **Defecto de Atomicidad Crítico en el Controlador (Hito 4):** El método `payInstallment` en `src/controllers/applicant.controller.js` realiza múltiples mutaciones secuenciales en la base de datos: invoca `InstallmentModel.markPaid`, cuenta las cuotas restantes con `countPending`, y si llega a 0, muta el estado general del solicitante a `'closed'`. Sin embargo, **no utiliza un bloque de transacción SQL (`BEGIN/COMMIT`)**. Si la base de datos falla a mitad de la ejecución, el cliente quedará con su última cuota pagada pero con el crédito abierto eternamente.
+**2. Defecto de Atomicidad Crítico en el Controlador (Hito 4):** El método `payInstallment` en `src/controllers/applicant.controller.js` realiza múltiples mutaciones secuenciales en la base de datos: invoca `InstallmentModel.markPaid`, cuenta las cuotas restantes con `countPending`, y si llega a 0, muta el estado general del solicitante a `'closed'`. Sin embargo, **no utiliza un bloque de transacción SQL (`BEGIN/COMMIT`)**. Si la base de datos falla a mitad de la ejecución, el cliente quedará con su última cuota pagada pero con el crédito abierto eternamente.
 
 ## Versión Actualizada
 
@@ -267,9 +267,9 @@ Como Cliente, quiero firmar digitalmente el contrato de préstamo y el pagaré m
 
 ## Justificación (Rationale)
 
-1. **Brecha entre los Criterios Originales y la Implementación Real (MVP):** Los criterios de aceptación iniciales exigían integraciones de alta complejidad legal y biométrica (biometría facial, clave única, almacenamiento físico de archivos PDF certificados). Sin embargo, el código del controlador real en `src/controllers/applicant.controller.js` revela que el sistema se encuentra en etapa de Producto Mínimo Viable (MVP), donde la firma digital se simula a nivel lógico a través de un cambio de estado en la columna de control (`ApplicantModel.updateStatus(applicantId, 'signed')`). Los criterios deben sincerar esta restricción técnica.
+**1. Brecha entre los Criterios Originales y la Implementación Real (MVP):** Los criterios de aceptación iniciales exigían integraciones de alta complejidad legal y biométrica (biometría facial, clave única, almacenamiento físico de archivos PDF certificados). Sin embargo, el código del controlador real en `src/controllers/applicant.controller.js` revela que el sistema se encuentra en etapa de Producto Mínimo Viable (MVP), donde la firma digital se simula a nivel lógico a través de un cambio de estado en la columna de control (`ApplicantModel.updateStatus(applicantId, 'signed')`). Los criterios deben sincerar esta restricción técnica.
 
-2. **Formalización de la Máquina de Estados de Negocio:** El código implementado cuenta con una excelente validación arquitectónica: `if (!applicant || applicant.status !== 'approved') return res.status(400)`. Esta regla de negocio crítica que impide que un cliente firme un crédito rechazado o inexistente debe ser plasmada de manera oficial en los criterios de aceptación para mantener la trazabilidad de los requerimientos.
+**2. Formalización de la Máquina de Estados de Negocio:** El código implementado cuenta con una excelente validación arquitectónica: `if (!applicant || applicant.status !== 'approved') return res.status(400)`. Esta regla de negocio crítica que impide que un cliente firme un crédito rechazado o inexistente debe ser plasmada de manera oficial en los criterios de aceptación para mantener la trazabilidad de los requerimientos.
 
 ## Versión Actualizada
 
