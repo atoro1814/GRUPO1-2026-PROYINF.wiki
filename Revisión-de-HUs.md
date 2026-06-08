@@ -35,17 +35,11 @@ El análisis de arquitectura identificó que la persistencia condicional introdu
 Como Cliente solicitante de un préstamo quiero subir mis últimas 3 liquidaciones de sueldo para que la aplicación extraiga y cargue mi ingreso neto promedio automáticamente para simplificar la acreditación de ingresos y agilizar la evaluación de mi capacidad de pago por parte del banco.
 
 **Criterios de aceptación actualizados:**
-
 - Dado que el cliente carga entre 1 y 3 archivos de liquidaciones de sueldo, cuando el sistema procesa los documentos, entonces debe extraer el monto de ingreso neto de cada uno e incluir un nivel de confianza por campo (valor entre 0.0 y 1.0).
-
 - Dado que el sistema ha procesado los documentos, cuando algún monto extraído tiene una confianza menor a 0.75, entonces ese campo debe marcarse con `needs_review: true` para que el frontend lo destaque visualmente y el cliente sea notificado de que debe revisarlo.
-
 - Dado que el cliente detecta un monto extraído incorrectamente, cuando lo corrige manualmente, entonces el sistema debe actualizar ese registro marcándolo como corregido manualmente (`manually_corrected: true`) y recalcular el promedio de forma automática.
-
 - Dado que el cliente desea previsualizar los resultados del OCR antes de asociarlos a su solicitud, cuando el sistema procesa los documentos sin recibir un `applicantId`, entonces debe devolver los resultados con `persisted: false` sin guardar ningún dato en la base de datos.
-
 - Dado que el cliente confirma los datos extraídos y corregidos, cuando el sistema recibe un `applicantId` válido junto con los archivos, entonces debe persistir los registros individuales en `income_records`, calcular el promedio y actualizar el campo `income` del solicitante dentro de una transacción atómica, devolviendo `persisted: true`.
-
 - Dado que se han persistido los montos individuales, cuando se genera el resumen financiero de la solicitud, entonces el sistema debe mostrar el promedio calculado de los ingresos de forma automatizada.
 
 ## Cambios en artefactos
