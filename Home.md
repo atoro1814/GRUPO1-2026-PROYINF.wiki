@@ -60,4 +60,13 @@ En la quinta etapa se agregó:
 [Revisión de HUs trabajadas](https://github.com/atoro1814/GRUPO1-2026-PROYINF/wiki/Revisi%C3%B3n-de-HUs)
 
 
+## Hito 5
+
+[Inspección de Código]()
+
+[Mejoramiento de HU]()
+
+[Pruebas de Carga con Apache JMeter](https://github.com/atoro1814/GRUPO1-2026-PROYINF/wiki/Pruebas-de-Carga-con-Apache-JMeter)
+
+[Nueva Estimación de HUs]()
 
