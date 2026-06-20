@@ -64,7 +64,7 @@ En la quinta etapa se agregó:
 
 [Inspección de Código]()
 
-[Mejoramiento de HU]()
+[Mejoramiento de HUs]()
 
 [Pruebas de Carga con Apache JMeter](https://github.com/atoro1814/GRUPO1-2026-PROYINF/wiki/Pruebas-de-Carga-con-Apache-JMeter)
 
