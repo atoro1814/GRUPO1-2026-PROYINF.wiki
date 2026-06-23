@@ -68,5 +68,5 @@ En la quinta etapa se agregó:
 
 [Pruebas de Carga con Apache JMeter](https://github.com/atoro1814/GRUPO1-2026-PROYINF/wiki/Pruebas-de-Carga-con-Apache-JMeter)
 
-[Nueva Estimación de HUs]()
+[Nueva Estimación de HUs](https://github.com/atoro1814/GRUPO1-2026-PROYINF/wiki/Re%E2%80%90Estimaci%C3%B3n-de-HUs)
 
